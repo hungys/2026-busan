@@ -44,7 +44,7 @@
     krwRate: parseFloat(localStorage.getItem(STORAGE_KEYS.rate) || "0.0235") || 0.0235,
     weatherCache: {},
     phraseCatId: "taxi",
-    taxiDestId: "dest-hotel"
+    taxiDestId: (DATA.phraseCategories[0] && DATA.phraseCategories[0].destinations[0] && DATA.phraseCategories[0].destinations[0].id) || "dest-gamcheon"
   };
 
   function loadJson(key, fallback) {
@@ -591,7 +591,7 @@
         <div class="rmap-jump-bar">
           <div class="rmap-jump-info">
             <span class="rmap-jump-title">#${active.idx} ${esc(targetItem ? targetItem.title : active.label)}</span>
-            <span class="rmap-jump-meta">· ${esc(targetItem ? targetItem.time : active.time)}</span>
+            <span class="rmap-jump-meta">· ${esc(targetItem ? targetItem.time : active.time)}${targetItem && targetItem.transit ? ` · ${esc(targetItem.transit.tag)}` : ""}</span>
           </div>
           <div class="rmap-jump-actions">
             ${naverBtn}
@@ -668,8 +668,20 @@
     return codesHtml + tipHtml;
   }
 
+  function buildTransitBarHtml(item) {
+    if (!item.transit || !item.transit.route) return "";
+    const mode = item.transit.mode || "walk";
+    return `
+      <div class="transit-plan-bar mode-${esc(mode)}">
+        <span class="tp-badge">${esc(item.transit.tag || "預計交通")}</span>
+        <span class="tp-route">${esc(item.transit.route)}</span>
+      </div>
+    `;
+  }
+
   function renderScheduleCard(item) {
     const style = item.cardStyle || "venue";
+    const transitHtml = buildTransitBarHtml(item);
     const extrasHtml = buildCodesAndTipHtml(item);
     const actionsHtml = buildCardActionsHtml(item);
 
@@ -717,6 +729,7 @@
           <div class="ticket-stub-body">
             <h3 class="card-main-title">${esc(item.title)}</h3>
             ${item.subtitle ? `<p class="card-kr-sub">${esc(item.subtitle)}</p>` : ""}
+            ${transitHtml}
             <p class="card-desc">${esc(item.desc)}</p>
             ${extrasHtml}
             ${actionsHtml}
@@ -747,6 +760,7 @@
             </div>
             <h3 class="card-main-title">${esc(item.title)}</h3>
             ${item.subtitle ? `<p class="card-kr-sub">${esc(item.subtitle)}</p>` : ""}
+            ${transitHtml}
             <p class="card-desc">${esc(item.desc)}</p>
             ${extrasHtml}
             ${actionsHtml}
@@ -767,6 +781,7 @@
         </div>
         <h3 class="card-main-title">${esc(item.title)}</h3>
         ${item.subtitle ? `<p class="card-kr-sub">${esc(item.subtitle)}</p>` : ""}
+        ${transitHtml}
         <p class="card-desc">${esc(item.desc)}</p>
         ${extrasHtml}
         ${actionsHtml}

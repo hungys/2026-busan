@@ -60,8 +60,15 @@ function renderItemLinks(it) {
   return links.length ? `<div class="links-row">${links.join("")}</div>` : "";
 }
 
+function renderPdfTransitHtml(it) {
+  if (!it.transit || !it.transit.route) return "";
+  const mode = it.transit.mode || "walk";
+  return `<div class="pdf-transit-bar mode-${esc(mode)}"><span class="pdf-tp-badge">${esc(it.transit.tag || "預計交通")}</span><span class="pdf-tp-route">${esc(it.transit.route)}</span></div>`;
+}
+
 function renderPdfScheduleItem(it) {
   const style = it.cardStyle || "venue";
+  const transitHtml = renderPdfTransitHtml(it);
   const codesHtml =
     it.codes && it.codes.length
       ? `<div class="codes-row">${it.codes
@@ -104,6 +111,7 @@ function renderPdfScheduleItem(it) {
         <div class="tk-body">
           <h3 class="it-title">${esc(it.title)}</h3>
           ${it.subtitle ? `<div class="it-sub">${esc(it.subtitle)}</div>` : ""}
+          ${transitHtml}
           <p class="it-desc">${esc(it.desc)}</p>
           ${codesHtml}
           ${tipHtml}
@@ -132,6 +140,7 @@ function renderPdfScheduleItem(it) {
           </div>
           <h3 class="it-title">${esc(it.title)}</h3>
           ${it.subtitle ? `<div class="it-sub">${esc(it.subtitle)}</div>` : ""}
+          ${transitHtml}
           <p class="it-desc">${esc(it.desc)}</p>
           ${codesHtml}
           ${tipHtml}
@@ -152,6 +161,7 @@ function renderPdfScheduleItem(it) {
       </div>
       <h3 class="it-title">${esc(it.title)}</h3>
       ${it.subtitle ? `<div class="it-sub">${esc(it.subtitle)}</div>` : ""}
+      ${transitHtml}
       <p class="it-desc">${esc(it.desc)}</p>
       ${codesHtml}
       ${tipHtml}
@@ -310,6 +320,7 @@ function renderPdfDayRouteMap(d) {
         <div class="taxi-kr-big">${esc(t.krTitle)}</div>
         <div class="taxi-kr-sub">${esc(t.krSub)}</div>
         <div class="taxi-kr-addr">${esc(t.address)}</div>
+        ${t.zhHint ? `<div style="margin-top:3px;font-size:8.9px;color:#5A7085">${esc(t.zhHint)}</div>` : ""}
       </div>`
     )
     .join("");
@@ -687,6 +698,54 @@ function renderPdfDayRouteMap(d) {
 
     .it-title { margin: 2px 0 1px; font-size: 13px; font-weight: 800; color: #0F2336; }
     .it-sub { font-family: "Apple SD Gothic Neo", "PingFang TC", sans-serif; font-size: 9.5px; color: #6E8499; margin-bottom: 5px; }
+    .pdf-transit-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin: 0 0 6px;
+      padding: 4px 7px;
+      border-radius: 6px;
+      background: #F3F8FB;
+      border: 1px solid rgba(15,61,94,0.12);
+      font-size: 9.3px;
+      line-height: 1.38;
+    }
+    .pdf-tp-badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: rgba(15,61,94,0.11);
+      color: #0F3D5E;
+      font-size: 8.4px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pdf-tp-route { color: #2E455B; font-weight: 600; flex: 1; min-width: 0; }
+    .pdf-transit-bar.mode-metro, .pdf-transit-bar.mode-lightrail {
+      background: rgba(27,122,78,0.08);
+      border-color: rgba(27,122,78,0.24);
+    }
+    .pdf-transit-bar.mode-metro .pdf-tp-badge, .pdf-transit-bar.mode-lightrail .pdf-tp-badge {
+      background: #1B7A4E;
+      color: #FFFFFF;
+    }
+    .pdf-transit-bar.mode-taxi, .pdf-transit-bar.mode-metro-taxi {
+      background: rgba(224,86,70,0.09);
+      border-color: rgba(224,86,70,0.28);
+    }
+    .pdf-transit-bar.mode-taxi .pdf-tp-badge, .pdf-transit-bar.mode-metro-taxi .pdf-tp-badge {
+      background: #E05646;
+      color: #FFFFFF;
+    }
+    .pdf-transit-bar.mode-capsule, .pdf-transit-bar.mode-shuttle {
+      background: rgba(24,106,146,0.09);
+      border-color: rgba(24,106,146,0.25);
+    }
+    .pdf-transit-bar.mode-capsule .pdf-tp-badge, .pdf-transit-bar.mode-shuttle .pdf-tp-badge {
+      background: #186A92;
+      color: #FFFFFF;
+    }
     .it-desc { margin: 0 0 5px; font-size: 10.3px; color: #3A5066; }
 
     .codes-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 5px 0; }
@@ -797,7 +856,7 @@ function renderPdfDayRouteMap(d) {
       </div>
       <div style="font-size:9.7px;color:#3A5066;line-height:1.5">
         <div><strong>🚇 機場往返主力：</strong>金海輕軌「機場站」⇄「沙上站」轉地鐵 2 號線直達「海雲台站」（約 65–70 分鐘；海雲台站 5 號出口側有電梯）。</div>
-        <div style="margin-top:3px"><strong>🚕 市區跨區計程車：</strong>善用 <strong>Uber</strong>（沿用台灣帳號叫 Uber Taxi）與 <strong>Kakao T</strong>（可選下車刷實體卡／WOWPASS）。</div>
+        <div style="margin-top:3px"><strong>🚇 市區地鐵＋🚕 5 段計程車：</strong>海雲台往返田浦、廣安里、南浦均搭地鐵 1、2 號線；西釜山（土城→甘川洞→松島→影島 Burger Yo→南浦）與 D4 早晨往青沙浦搭配 Uber / Kakao T。</div>
       </div>
     </div>
   </section>
@@ -806,8 +865,8 @@ function renderPdfDayRouteMap(d) {
 
   <section class="page-break">
     <div class="sec-head">
-      <div class="kicker">KOREAN TAXI FLASHCARDS</div>
-      <h2 class="sec-title">計程車司機韓文大字手牌</h2>
+      <div class="kicker">KOREAN TAXI FLASHCARDS · 5 PLANNED LEGS</div>
+      <h2 class="sec-title">預計搭乘計程車路段・韓文司機手牌</h2>
     </div>
     <p style="margin:0 0 8px;font-size:10px;color:#3A5066"><strong>기사님, 여기로 가주세요.</strong>（司機先生，請載我們到這裡）</p>
     <div class="taxi-grid">

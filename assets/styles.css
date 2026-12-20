@@ -1577,10 +1577,98 @@ body.theme-night .rmap-jump-bar {
 }
 
 .card-kr-sub {
-  margin: 0 0 10px;
+  margin: 0 0 9px;
   font-family: var(--font-kr);
   font-size: 12.5px;
   color: var(--text-muted);
+}
+
+/* 預計交通方式標示條 (.transit-plan-bar) */
+.transit-plan-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 10px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: var(--glass-subtle);
+  border: 1px solid var(--border-hairline);
+  font-size: 12.3px;
+  line-height: 1.42;
+}
+
+.tp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: rgba(15, 61, 94, 0.1);
+  color: var(--ocean-deep);
+}
+
+body.theme-night .tp-badge {
+  background: rgba(120, 198, 240, 0.16);
+  color: #CFEBFD;
+}
+
+.tp-route {
+  color: var(--text-body);
+  font-weight: 500;
+  min-width: 0;
+  flex: 1;
+}
+
+.transit-plan-bar.mode-metro,
+.transit-plan-bar.mode-lightrail {
+  background: rgba(29, 122, 82, 0.08);
+  border-color: rgba(29, 122, 82, 0.24);
+}
+.transit-plan-bar.mode-metro .tp-badge,
+.transit-plan-bar.mode-lightrail .tp-badge {
+  background: #1B7A4E;
+  color: #FFFFFF;
+}
+body.theme-night .transit-plan-bar.mode-metro,
+body.theme-night .transit-plan-bar.mode-lightrail {
+  background: rgba(48, 185, 118, 0.13);
+  border-color: rgba(75, 210, 140, 0.3);
+}
+
+.transit-plan-bar.mode-taxi,
+.transit-plan-bar.mode-metro-taxi {
+  background: rgba(224, 86, 70, 0.09);
+  border-color: rgba(224, 86, 70, 0.28);
+}
+.transit-plan-bar.mode-taxi .tp-badge,
+.transit-plan-bar.mode-metro-taxi .tp-badge {
+  background: #E05646;
+  color: #FFFFFF;
+}
+body.theme-night .transit-plan-bar.mode-taxi,
+body.theme-night .transit-plan-bar.mode-metro-taxi {
+  background: rgba(224, 86, 70, 0.16);
+  border-color: rgba(240, 115, 101, 0.35);
+}
+
+.transit-plan-bar.mode-capsule,
+.transit-plan-bar.mode-shuttle {
+  background: rgba(25, 116, 158, 0.09);
+  border-color: rgba(25, 116, 158, 0.26);
+}
+.transit-plan-bar.mode-capsule .tp-badge,
+.transit-plan-bar.mode-shuttle .tp-badge {
+  background: #186A92;
+  color: #FFFFFF;
+}
+body.theme-night .transit-plan-bar.mode-capsule,
+body.theme-night .transit-plan-bar.mode-shuttle {
+  background: rgba(65, 165, 218, 0.15);
+  border-color: rgba(100, 194, 236, 0.32);
 }
 
 .card-desc {
