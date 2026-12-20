@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8F5EE"/>
+      <stop offset="100%" stop-color="#E4EEF4"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2B7A9B"/>
+      <stop offset="100%" stop-color="#153E5C"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#sky)"/>
+  <path d="M0 46 Q 16 42, 32 46 T 64 46 L 64 64 L 0 64 Z" fill="url(#sea)"/>
+  <path d="M0 53 Q 16 49, 32 53 T 64 53" fill="none" stroke="#8AD0E6" stroke-width="1.6" opacity="0.7"/>
+  <!-- Elevated Green Rail -->
+  <rect x="4" y="36" width="56" height="3.2" rx="1.5" fill="#3B6E5C"/>
+  <rect x="16" y="39" width="3.2" height="9" fill="#3B6E5C"/>
+  <rect x="45" y="39" width="3.2" height="9" fill="#3B6E5C"/>
+  <!-- Busan Sky Capsule -->
+  <rect x="14" y="16" width="36" height="19" rx="7" fill="#D85A4A" stroke="#8C2F23" stroke-width="1.5"/>
+  <rect x="14" y="27" width="36" height="4" fill="#F4EFE6" opacity="0.92"/>
+  <rect x="18" y="19.5" width="8" height="6.5" rx="2" fill="#EBF6FA" stroke="#8C2F23" stroke-width="1"/>
+  <rect x="28" y="19.5" width="8" height="6.5" rx="2" fill="#EBF6FA" stroke="#8C2F23" stroke-width="1"/>
+  <rect x="38" y="19.5" width="8" height="6.5" rx="2" fill="#EBF6FA" stroke="#8C2F23" stroke-width="1"/>
+  <circle cx="22" cy="36" r="2.2" fill="#2A3B47"/>
+  <circle cx="42" cy="36" r="2.2" fill="#2A3B47"/>
+</svg>

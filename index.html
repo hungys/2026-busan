@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#EEF4F8" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="BUSAN 2026" />
+  <meta name="description" content="BUSAN COAST 2026｜釜山・冬日海岸誌 歲末跨年四日互動旅冊（海雲台、田浦、廣安大橋、甘川洞、松島纜車、白淺灘與天空膠囊列車）" />
+  <title>BUSAN COAST 2026｜釜山・冬日海岸誌 12.28 – 12.31</title>
+
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="./assets/favicon.svg" />
+  <link rel="manifest" href="./site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./assets/styles.css?v=20261220-k3" />
+</head>
+<body>
+  <!-- 海岸天光漸層背景 & 波光微粒畫布 -->
+  <div class="ambient-sky-backdrop" aria-hidden="true"></div>
+  <canvas id="busanCanvas" class="busan-canvas" aria-hidden="true"></canvas>
+
+  <!-- 頂部懸浮海玻璃導覽 ＋ 隨捲動行駛的天空膠囊列車進度軸 -->
+  <div class="top-sticky-rail" id="topStickyRail">
+    <div class="top-rail-inner">
+      <div class="top-rail-bar">
+        <!-- 在「行程」分頁顯示 D1~D4 膠囊切換；其他分頁顯示分頁標章 -->
+        <div id="topDayPills" class="top-day-pills" role="tablist" aria-label="切換旅遊天數"></div>
+        <div id="topViewTitle" class="top-view-badge" hidden>BUSAN COAST 2026</div>
+
+        <div class="top-quick-tools">
+          <button type="button" id="quickPhraseBtn" class="tool-chip tool-chip-accent" title="開啟韓文司機與點餐翻牌手牌">
+            <span>한글</span> 手牌
+          </button>
+          <button type="button" id="themeToggleBtn" class="tool-icon-btn" aria-pressed="false" title="切換晝夜模式">
+            <span id="themeToggleIcon">☾</span>
+          </button>
+          <button type="button" id="motionToggleBtn" class="tool-icon-btn is-on" aria-pressed="true" title="切換海岸動態效果">
+            ✦
+          </button>
+          <a href="./busan-2026-winter-mobile.pdf" target="_blank" rel="noopener" class="tool-chip tool-chip-pdf" title="開啟手機版離線 PDF">
+            PDF
+          </a>
+        </div>
+      </div>
+
+      <!-- 隨捲動推進的天空膠囊列車高架海岸進度軸 -->
+      <div class="scroll-capsule-track" id="scrollCapsuleTrack" role="button" tabindex="0" title="滑動頁面列車隨之前進 · 點擊切換膠囊車廂四色塗裝">
+        <span class="track-station track-station-start">청사포</span>
+        <div class="track-rail-stage" id="trackRailStage">
+          <div class="track-rail-fill" id="trackRailFill"></div>
+          <!-- 軌道支撐柱與地標小剪影 -->
+          <svg class="track-bg-svg" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true">
+            <!-- 青沙浦紅白雙燈塔 -->
+            <rect x="4" y="8" width="2.6" height="11" fill="#E05646" rx="0.8" />
+            <rect x="9" y="10" width="2.6" height="9" fill="#7D97AD" rx="0.8" />
+            <!-- 廣安大橋弧線 -->
+            <path d="M 155,19 L 175,9 L 200,16 L 225,9 L 245,19" fill="none" stroke="currentColor" stroke-width="1" opacity="0.32" />
+            <!-- 海雲台 LCT 摩天樓 -->
+            <rect x="382" y="5" width="3.5" height="14" fill="currentColor" opacity="0.35" rx="0.5" />
+            <rect x="387" y="8" width="3.2" height="11" fill="currentColor" opacity="0.35" rx="0.5" />
+            <rect x="392" y="7" width="3.2" height="12" fill="currentColor" opacity="0.35" rx="0.5" />
+          </svg>
+
+          <!-- 跟隨捲動位置移動的迷你天空膠囊列車 -->
+          <div class="scroll-capsule-car" id="scrollCapsuleCar" aria-hidden="true">
+            <svg viewBox="0 0 44 24" width="36" height="20">
+              <rect x="6" y="1" width="32" height="3.5" rx="1.6" fill="#F4F6F8" stroke="#1E3547" stroke-width="1" class="car-roof" />
+              <rect x="2" y="3.5" width="40" height="16.5" rx="5.5" fill="#E05646" stroke="#1E3547" stroke-width="1.2" class="car-body" />
+              <rect x="2.8" y="13.2" width="38.4" height="2.4" fill="#F7F4EC" opacity="0.92" />
+              <rect x="6" y="6.2" width="8.5" height="6" rx="1.5" fill="#E8F5FC" stroke="#1E3547" stroke-width="0.8" />
+              <rect x="17.5" y="6.2" width="9" height="6" rx="1.5" fill="#E8F5FC" stroke="#1E3547" stroke-width="0.8" />
+              <rect x="29.5" y="6.2" width="8.5" height="6" rx="1.5" fill="#E8F5FC" stroke="#1E3547" stroke-width="0.8" />
+              <circle cx="11" cy="21" r="2" fill="#1E3547" />
+              <circle cx="33" cy="21" r="2" fill="#1E3547" />
+            </svg>
+          </div>
+        </div>
+        <span class="track-station track-station-end">해운대</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- K-Editorial Magazine 雜誌封面式 Hero -->
+    <header class="k-hero" id="top">
+      <div class="k-hero-masthead">
+        <span class="masthead-issue">ISSUE 2026.12 &nbsp;·&nbsp; 35.1587°N 129.1604°E</span>
+        <span class="boarding-tag">TPE ✈ PUS · 4D3N</span>
+      </div>
+
+      <div class="k-hero-headline">
+        <p class="k-eyebrow">부산 겨울바다 여행 매거진 · COASTAL ARCHIVE</p>
+        <h1 class="k-display-title">
+          <span class="k-display-en">BUSAN</span>
+          <span class="k-display-divider" aria-hidden="true">/</span>
+          <span class="k-display-zh">釜山・冬日海岸誌</span>
+        </h1>
+        <div class="k-hero-subrow">
+          <p class="k-date-line">2026.12.28 MON — 12.31 THU &nbsp;·&nbsp; 歲末跨年四日旅冊</p>
+          <span id="tripStatusBanner" class="k-status-chip">D-8 · STARLUX JX900</span>
+        </div>
+      </div>
+
+      <!-- 滿版海玻璃畫框主視覺 + 四日章節快捷列 -->
+      <div class="k-cover-poster">
+        <figure class="k-cover-figure" id="heroIllustrationFig" role="button" tabindex="0" aria-label="點擊全螢幕檢視釜山海岸主視覺">
+          <img src="./assets/hero-busan.jpg" alt="釜山海雲台沙灘、摩天大樓、廣安大橋與天空膠囊列車" />
+          <span class="poster-zoom-badge">⤢ COASTAL VIEW</span>
+        </figure>
+        <div class="k-cover-chapters" id="heroChaptersBar">
+          <button type="button" class="chapter-jump" data-jump-day="1">
+            <span class="ch-no">01</span>
+            <span class="ch-kr">해운대</span>
+            <span class="ch-zh">海雲台</span>
+          </button>
+          <button type="button" class="chapter-jump" data-jump-day="2">
+            <span class="ch-no">02</span>
+            <span class="ch-kr">전포·광안</span>
+            <span class="ch-zh">廣安大橋</span>
+          </button>
+          <button type="button" class="chapter-jump" data-jump-day="3">
+            <span class="ch-no">03</span>
+            <span class="ch-kr">송도·영도</span>
+            <span class="ch-zh">松島影島</span>
+          </button>
+          <button type="button" class="chapter-jump" data-jump-day="4">
+            <span class="ch-no">04</span>
+            <span class="ch-kr">청사포</span>
+            <span class="ch-zh">膠囊列車</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="main-content" id="mainContent">
+      <!-- VIEW 1: 每日行程 (海報卡 × 撕票齒孔車票卡 × 海玻璃店家卡) -->
+      <section id="view-itinerary" class="view-panel is-active" aria-label="每日行程">
+        <div id="dayChapterHeader"></div>
+        <div id="dayHorizonExplorer"></div>
+        <div id="dayScheduleFeed" class="schedule-feed"></div>
+        <div id="dayPagerContainer" class="day-pager"></div>
+      </section>
+
+      <!-- VIEW 2: 海岸全圖 ＆ 韓國「人生四格 (인생네컷)」拍立得收集冊 -->
+      <section id="view-overview" class="view-panel" aria-label="釜山海岸全圖與人生四格" hidden>
+        <div class="k-section-head">
+          <p class="k-eyebrow">COASTLINE &amp; LIFE4CUTS · 부산 바다와 인생네컷</p>
+          <h2 class="k-section-title">釜山東西海岸全圖 ＆ 人生四格</h2>
+          <p class="k-section-desc">從西釜山甘川山城、松島纜車、影島絕影懸崖，一路向東串聯田浦、廣安大橋、海雲台與青沙浦膠囊列車。</p>
+        </div>
+
+        <!-- 釜山海岸水彩互動地圖 -->
+        <div class="glass-card">
+          <div class="card-meta-row">
+            <span class="meta-tag">BUSAN COASTAL MAP · 海岸座標導覽</span>
+            <span class="meta-hint">點擊地標直達當日行程</span>
+          </div>
+          <div class="pictorial-map-stage" id="pictorialMapStage">
+            <img src="./assets/busan-overview-map.jpg" alt="釜山山海旅路水彩全圖" class="pictorial-map-img" />
+            <div id="overviewMapPins" class="overview-pins-layer"></div>
+          </div>
+        </div>
+
+        <!-- 韓國人生四格 (인생네컷) 拍立得相紙收集器 -->
+        <div class="glass-card life4cuts-studio">
+          <div class="card-meta-row">
+            <span class="meta-tag">BUSAN 인생네컷 · LIFE 4 CUTS STUDIO</span>
+            <span class="cut-counter-pill" id="cutProgressPill">0 / 8 FRAMES</span>
+          </div>
+          <h3 class="card-title-lg">釜山歲末「人生四格」紀念相紙</h3>
+          <p class="card-desc-sm">造訪景點時按下卡片上的「📸 拍下人生四格」，或直接點擊下方底片格顯影收藏！還可自由切換韓系拍貼機相框底色：</p>
+
+          <!-- 拍貼機相框顏色切換器 -->
+          <div class="frame-theme-bar" id="cutFrameThemeBar" role="group" aria-label="選擇人生四格相框顏色">
+            <button type="button" class="frame-swatch is-active" data-frame-theme="navy">
+              <span class="swatch-dot" style="background:#102A43"></span> 釜山深海藍
+            </button>
+            <button type="button" class="frame-swatch" data-frame-theme="cream">
+              <span class="swatch-dot" style="background:#F4EFE6;border:1px solid #C6BFA8"></span> 海雲奶油白
+            </button>
+            <button type="button" class="frame-swatch" data-frame-theme="coral">
+              <span class="swatch-dot" style="background:#E56B5D"></span> 膠囊珊瑚粉
+            </button>
+            <button type="button" class="frame-swatch" data-frame-theme="noir">
+              <span class="swatch-dot" style="background:#181A1F"></span> 韓系極簡黑
+            </button>
+          </div>
+
+          <!-- 兩條四格拍貼相紙 (Strip A & Strip B) -->
+          <div id="life4cutsStripsWrap" class="life4cuts-strips-grid"></div>
+        </div>
+
+        <!-- 四日快速跳轉卡 -->
+        <div id="overviewDayCards" class="overview-days-grid"></div>
+      </section>
+
+      <!-- VIEW 3: 海風天氣與韓系大衣三層穿搭 -->
+      <section id="view-weather" class="view-panel" aria-label="釜山冬季海風天氣與穿搭" hidden>
+        <div class="k-section-head">
+          <p class="k-eyebrow">WINTER SEA WIND &amp; STYLING · 겨울바다 날씨</p>
+          <h2 class="k-section-title">釜山歲末海風預報 ＆ 穿搭公式</h2>
+          <p class="k-section-desc">釜山 12 月底晴朗乾燥、日照通透，氣溫約 1°C～9°C；海岸線風速較高，掌握「室內暖氣好脫、海邊防風鎖溫」即能優雅出片。</p>
+        </div>
+
+        <div class="weather-sync-bar">
+          <span id="weatherSyncStatus" class="weather-sync-text">正在連線 Open-Meteo 同步釜山海岸即時氣象…</span>
+          <button type="button" id="refreshWeatherBtn" class="pill-btn-sm">重新同步</button>
+        </div>
+
+        <div id="weatherCardsGrid" class="weather-days-grid"></div>
+
+        <div class="glass-card">
+          <span class="meta-tag">3-LAYER K-COAT SYSTEM · 抗海風三層穿搭法</span>
+          <h3 class="card-title-lg">室內強暖氣 × 海岸強風寒穿脫策略</h3>
+          <div class="layer-system-grid">
+            <div class="layer-box">
+              <span class="layer-step">01 · BASE LAYER 貼身蓄熱</span>
+              <h4>輕薄透氣發熱衣</h4>
+              <p>選一般厚度發熱衣即可，避免極暖厚款在 X the SKY、樂天超市或田浦咖啡廳強暖氣下悶熱冒汗。</p>
+            </div>
+            <div class="layer-box">
+              <span class="layer-step">02 · MID LAYER 室內單穿</span>
+              <h4>質感羊毛針織衫 ／ 衛衣</h4>
+              <p>進入豬肉湯飯店、海景咖啡廳與選物店脫下大衣後單穿俐落好看、活動自在。</p>
+            </div>
+            <div class="layer-box">
+              <span class="layer-step">03 · OUTER SHELL 防風鎖溫</span>
+              <h4>防風長版羊毛大衣 ／ 保暖羽絨</h4>
+              <p>夜間海雲台燈光節、廣安大橋與影島白淺灘海風直吹，搭配<strong>圍巾、手套與口袋暖暖包</strong>體感立升 5°C。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: 韓元即時匯率與退稅試算 -->
+      <section id="view-shopping" class="view-panel" aria-label="韓元匯率與退稅試算" hidden>
+        <div class="k-section-head">
+          <p class="k-eyebrow">KRW EXCHANGE &amp; TAX REFUND · 환율 및 택스리펀</p>
+          <h2 class="k-section-title">韓元即時換算 ＆ 韓國退稅試算</h2>
+          <p class="k-section-desc">自動同步韓元即時匯率，並依韓國觀光退稅級距（單筆滿 ₩15,000 起）即時試算現場折抵稅金與實付台幣。</p>
+        </div>
+
+        <div class="glass-card calc-card">
+          <div class="card-meta-row">
+            <span class="meta-tag">KRW ⇄ TWD CALCULATOR</span>
+            <span id="rateStatusBadge" class="mini-badge">預設參考匯率</span>
+          </div>
+
+          <div class="calc-inputs-row">
+            <label class="calc-field">
+              <span>韓元含稅標價 (KRW ₩)</span>
+              <input type="number" id="calcKrwInput" value="30000" min="0" step="1000" inputmode="numeric" />
+            </label>
+            <label class="calc-field">
+              <span>匯率 (KRW→TWD)</span>
+              <input type="number" id="calcRateInput" value="0.0235" min="0.001" step="0.0001" inputmode="decimal" />
+            </label>
+          </div>
+
+          <div class="calc-quick-chips">
+            <button type="button" class="chip-btn" data-krw-add="5000">+₩5,000</button>
+            <button type="button" class="chip-btn" data-krw-set="15000">₩15,000 免稅線</button>
+            <button type="button" class="chip-btn" data-krw-add="10000">+₩10,000</button>
+            <button type="button" class="chip-btn" data-krw-add="50000">+₩50,000</button>
+            <button type="button" class="chip-btn chip-btn-muted" data-krw-set="0">歸零</button>
+          </div>
+
+          <div class="calc-results-grid">
+            <div class="calc-res-box">
+              <span class="res-label">含稅原價折合</span>
+              <strong class="res-ntd" id="resRawTwd">NT$ 705</strong>
+              <span class="res-sub" id="resRawKrw">₩30,000</span>
+            </div>
+            <div class="calc-res-box is-highlight">
+              <span class="res-label">韓國階梯退稅金</span>
+              <strong class="res-ntd" id="resRefundTwd">- NT$ 47</strong>
+              <span class="res-sub" id="resRefundKrw">約退 ₩2,000</span>
+            </div>
+            <div class="calc-res-box">
+              <span class="res-label">退稅後實付折合</span>
+              <strong class="res-ntd" id="resNetTwd">NT$ 658</strong>
+              <span class="res-sub" id="resNetKrw">實付 ₩28,000</span>
+            </div>
+          </div>
+
+          <div class="calc-footer-bar">
+            <span id="taxFreeThresholdHint" class="tax-hint-text">✓ 已達韓國 ₩15,000 免稅門檻（樂天超市等支援護照即時退稅）</span>
+            <button type="button" class="link-inline-btn" data-open-phrase="taxfree">退稅韓文手牌 →</button>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <span class="meta-tag">KOREA TAX REFUND GUIDE · 退稅實戰</span>
+          <h3 class="card-title-lg">收銀台護照即時退稅 vs. 金海機場退稅</h3>
+          <div class="note-blocks">
+            <div class="note-block">
+              <h4>1. 現場即時退稅（Immediate Tax Refund）</h4>
+              <p>於<strong>樂天超市光復店、Olive Young、百貨與大型服飾店</strong>單筆滿 <strong>₩15,000</strong>（且單筆未滿 ₩1,000,000），結帳出示<strong>護照正本</strong>即可直接以免稅價結帳，離境免排隊。</p>
+            </div>
+            <div class="note-block">
+              <h4>2. 事後機場退稅（金海機場國際線 T1）</h4>
+              <p>若在選物／伴手禮店拿到紙本退稅單（Tax Refund Receipt），抵達金海機場請<strong>先至出境大廳海關旁 Kiosk 機台掃描護照與退稅單</strong>，安檢出境後再至登機門旁退稅櫃檯／機台領取退稅金。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: 航班住宿・計程車攻略・行前準備與離線 PDF -->
+      <section id="view-info" class="view-panel" aria-label="航班住宿與行前實用指南" hidden>
+        <div class="k-section-head">
+          <p class="k-eyebrow">FLIGHTS, STAY &amp; PRACTICAL · 여행 가이드</p>
+          <h2 class="k-section-title">航班連泊總覽・計程車與行前清單</h2>
+          <p class="k-section-desc">收納星宇航空來回班機、海雲台連泊飯店導航、Uber / Kakao T 叫車指南與手機版離線 PDF 手冊。</p>
+        </div>
+
+        <div class="glass-card">
+          <span class="meta-tag">FLIGHTS, STAY &amp; BLUELINE · 核心行程摘要</span>
+          <h3 class="card-title-lg">星宇航空・JB Plus 連泊・天空膠囊列車</h3>
+          <div id="voucherVaultList" class="summary-vault-list"></div>
+        </div>
+
+        <div class="glass-card">
+          <span class="meta-tag">AIRPORT RAIL &amp; CITY TAXI · 機場輕軌地鐵與市區交通</span>
+          <h3 class="card-title-lg">金海輕軌轉地鐵 2 號線 ＆ 市區 Uber / Kakao T</h3>
+          <div class="note-blocks">
+            <div class="note-block">
+              <h4>1. 往返金海機場主力：金海輕軌 ⇄ 地鐵 2 號線（沙上站轉乘）</h4>
+              <p>金海國際線 1F 3 號門出站步行 3 分鐘即達輕軌「<strong>機場站（공항역）</strong>」，搭 3 站至「<strong>沙上站（사상역）</strong>」轉乘<strong>地鐵 2 號線</strong>直達「<strong>海雲台站</strong>」（全程約 65–70 分鐘，不塞車最準時）。刷 T-money / WOWPASS 享轉乘優惠；推行李推薦走<strong>海雲台站 5 號出口側電梯</strong>上地面，與 JB Plus Hotel 同側免過大馬路。</p>
+            </div>
+            <div class="note-block">
+              <h4>2. 市區跨區計程車：Uber ＆ Kakao T 雙 App</h4>
+              <p>市區前往西釜山（甘川洞、松島纜車、影島白淺灘）或清晨前往青沙浦膠囊列車站時，可直接使用原台灣帳號開啟 <strong>Uber App</strong> 叫 Uber Taxi，或以 <strong>Kakao T</strong>（選下車刷卡／WOWPASS）作為尖峰時段備援。</p>
+            </div>
+            <div class="note-block">
+              <h4>3. 橫向翻牌式「韓文司機大字手牌」</h4>
+              <p>市區搭計程車與司機核對目的地時，點開頂部「<strong>한글 手牌</strong>」即可左右滑動 10 張高對比韓文目的地卡，並一鍵複製韓文地址。</p>
+              <button type="button" class="btn-glass-accent mt-8" data-open-phrase="taxi">🚕 開啟翻牌式計程車韓文手牌</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-meta-row">
+            <span class="meta-tag">PRE-TRIP CHECKLIST · 行前檢核</span>
+            <span id="preCheckCounter" class="mini-badge">0 / 8</span>
+          </div>
+          <h3 class="card-title-lg">出發前必備確認</h3>
+          <div class="progress-bar-track">
+            <div id="preCheckProgressBar" class="progress-bar-fill" style="width: 0%"></div>
+          </div>
+          <div id="preTripChecklistContainer" class="checklist-stack"></div>
+        </div>
+
+        <div class="glass-card">
+          <span class="meta-tag">EMERGENCY &amp; OFFLINE PDF · 緊急聯絡與離線手冊</span>
+          <h3 class="card-title-lg">駐釜山辦事處・1330 專線・手機版 PDF</h3>
+          <div class="emergency-list">
+            <div class="emergency-item">
+              <h4>駐韓國台北代表部釜山辦事處</h4>
+              <p>釜山廣域市中區中央大路 70 號東遠大樓 9 樓（近南浦／中央站）</p>
+              <div class="pill-links-row">
+                <a href="tel:+82-51-463-7965" class="action-pill">☎ 館務：+82-51-463-7965</a>
+                <a href="tel:+82-10-4537-7961" class="action-pill">☎ 急難：+82-10-4537-7961</a>
+              </div>
+            </div>
+            <div class="emergency-item">
+              <h4>韓國緊急報案與 1330 免費中文觀光熱線</h4>
+              <p>手機直撥 1330 提供 24 小時免費中文口譯與旅遊協助</p>
+              <div class="pill-links-row">
+                <a href="tel:112" class="action-pill">☎ 報警：112</a>
+                <a href="tel:119" class="action-pill">☎ 救護：119</a>
+                <a href="tel:1330" class="action-pill">☎ 觀光公社 24H 中文：1330</a>
+              </div>
+            </div>
+            <div class="emergency-item">
+              <h4>韓系雜誌票券風・離線手機版 PDF 手冊</h4>
+              <p>專為手機直式螢幕排版，完整收錄四日登機證／膠囊車票卡、景點連結與 10 張計程車韓文大字手牌，適合離線儲存備查。</p>
+              <div class="pill-links-row">
+                <a href="./busan-2026-winter-mobile.pdf" target="_blank" rel="noopener" class="action-pill is-primary">
+                  📄 開啟／下載手機版 PDF 手冊
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="k-footer">
+      <p class="k-footer-kr">부산 겨울바다 아카이브 · 2026 WINTER</p>
+      <p class="k-footer-title">BUSAN COAST｜釜山・冬日海岸誌 2026.12.28 – 12.31</p>
+      <p class="k-footer-sub">HAEUNDAE · JEONPO · GWANGALLI · GAMCHEON · SONGDO · YEONGDO · CHEONGSAPO</p>
+    </footer>
+  </div>
+
+  <!-- 底部懸浮海玻璃膠囊導覽列 (Floating Sea-Glass Bottom Dock) -->
+  <nav class="floating-dock" role="tablist" aria-label="主功能導覽列">
+    <button type="button" role="tab" class="dock-btn is-active" data-view="itinerary" aria-selected="true">
+      <svg viewBox="0 0 24 24" class="dock-icon" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="3"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>行程</span>
+    </button>
+    <button type="button" role="tab" class="dock-btn" data-view="overview" aria-selected="false">
+      <svg viewBox="0 0 24 24" class="dock-icon" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2.5"/><line x1="4" y1="8.5" x2="20" y2="8.5"/><line x1="4" y1="14" x2="20" y2="14"/></svg>
+      <span>人生四格</span>
+      <em class="dock-badge" id="dockCutBadge">0/8</em>
+    </button>
+    <button type="button" role="tab" class="dock-btn" data-view="weather" aria-selected="false">
+      <svg viewBox="0 0 24 24" class="dock-icon" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <span>海風穿搭</span>
+    </button>
+    <button type="button" role="tab" class="dock-btn" data-view="shopping" aria-selected="false">
+      <svg viewBox="0 0 24 24" class="dock-icon" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M7 17h10"/><circle cx="12" cy="12" r="9"/></svg>
+      <span>匯率退稅</span>
+    </button>
+    <button type="button" role="tab" class="dock-btn" data-view="info" aria-selected="false">
+      <svg viewBox="0 0 24 24" class="dock-icon" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+      <span>航班實用</span>
+    </button>
+  </nav>
+
+  <!-- 橫向翻牌式「韓文司機與點餐手牌」Modal (Swipeable Korean Flashcard Deck) -->
+  <div id="phraseModal" class="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal-dialog deck-dialog" role="dialog" aria-modal="true" aria-labelledby="phraseModalTitle">
+      <div class="modal-header">
+        <div>
+          <p class="k-eyebrow" style="margin:0">KOREAN FLASHCARD DECK · 한국어 소통 카드</p>
+          <h3 id="phraseModalTitle" class="modal-title">釜山計程車司機＆餐廳韓文手牌</h3>
+        </div>
+        <button type="button" id="closePhraseModalBtn" class="modal-close-btn" aria-label="關閉視窗">✕</button>
+      </div>
+      <div id="phraseCategoryTabs" class="modal-cat-tabs"></div>
+      <div id="phraseModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 插畫全螢幕檢視 Lightbox -->
+  <div id="lightbox" class="lightbox-backdrop" hidden aria-hidden="true">
+    <button type="button" id="closeLightboxBtn" class="lightbox-close" aria-label="關閉插畫預覽">✕</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./assets/data.js?v=20261220-k5"></script>
+  <script src="./assets/app.js?v=20261220-k5"></script>
+</body>
+</html>

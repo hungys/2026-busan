@@ -1,0 +1,16 @@
+{
+  "name": "BUSAN COAST 2026｜釜山・冬日海岸誌",
+  "short_name": "BUSAN 2026",
+  "description": "2026 歲末釜山四日三夜韓系海岸互動旅冊：海雲台、田浦、廣安大橋、甘川洞、松島纜車、白淺灘與天空膠囊列車",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#EEF4F8",
+  "theme_color": "#0F3D5E",
+  "icons": [
+    {
+      "src": "./assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
