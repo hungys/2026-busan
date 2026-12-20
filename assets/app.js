@@ -34,6 +34,7 @@
     view: "itinerary",
     day: detectInitialDay(),
     selectedStopIdx: 1,
+    mapZoomId: "all",
     theme: localStorage.getItem(STORAGE_KEYS.theme) || "day",
     motion: localStorage.getItem(STORAGE_KEYS.motion) !== "off",
     capsuleColorIdx: parseInt(localStorage.getItem(STORAGE_KEYS.capsuleColor) || "0", 10) % CAPSULE_PALETTES.length,
@@ -238,6 +239,7 @@
   function selectDay(dayNum, scrollToChapter = false) {
     state.day = dayNum;
     state.selectedStopIdx = 1;
+    state.mapZoomId = "all";
     try {
       history.replaceState(null, "", `#day-${dayNum}`);
     } catch (_) {}
@@ -458,51 +460,145 @@
   function renderHorizonExplorer(dayObj) {
     const wrap = document.getElementById("dayHorizonExplorer");
     if (!wrap) return;
-    const stops = dayObj.horizonStops || [];
+    const dayMap = (window.BUSAN_DAY_MAPS || {})[String(dayObj.day)];
+    if (!dayMap) return;
+
+    const stops = dayMap.stops || [];
     const active = stops.find((s) => s.idx === state.selectedStopIdx) || stops[0];
     const targetItem = dayObj.items.find((it) => it.id === active.targetId) || dayObj.items[0];
 
-    const mapBtn =
+    const presets = dayMap.zoomPresets || [{ id: "all", label: "全區", vb: "0 0 600 360" }];
+    const activePreset = presets.find((p) => p.id === state.mapZoomId) || presets[0];
+    const vbNums = activePreset.vb.split(/\s+/).map(Number);
+    const vbW = vbNums[2] || 600;
+    const isZoomed = activePreset.id !== "all";
+    // Scale strokes & pins smoothly when zoomed into neighborhood viewBox
+    const k = Number(Math.max(0.42, Math.min(1, vbW / 600)).toFixed(3));
+
+    const routePts = stops.map((s) => `${s.gx},${s.gy}`).join(" ");
+
+    const labelsSvg = (dayMap.labels || [])
+      .map((lb) => {
+        const cls = lb.kind === "sea" ? "vmap-lbl-sea" : lb.kind === "sub" ? "vmap-lbl-sub" : "vmap-lbl-road";
+        return `<text x="${lb.x}" y="${lb.y}" text-anchor="middle" class="vmap-lbl ${cls}" font-size="${(10.8 * k).toFixed(2)}" stroke-width="${(3.0 * k).toFixed(2)}">${esc(lb.text)}</text>`;
+      })
+      .join("");
+
+    // Paint non-selected pins first, then selected pin on top
+    const orderedStops = [...stops.filter((s) => s.idx !== active.idx), ...stops.filter((s) => s.idx === active.idx)];
+
+    const pinsSvg = orderedStops
+      .map((s) => {
+        const sel = s.idx === active.idx;
+        const px = isZoomed ? s.gx : s.x;
+        const py = isZoomed ? s.gy : s.y;
+        const leader =
+          !isZoomed && Math.hypot(px - s.gx, py - s.gy) > 2.2
+            ? `<line x1="${s.gx}" y1="${s.gy}" x2="${px}" y2="${py}" class="vmap-leader" stroke-width="${(1.3 * k).toFixed(2)}" />`
+            : "";
+
+        if (s.isOriginBadge && !isZoomed) {
+          const bw = 96;
+          const bh = 22;
+          const bx = Math.min(592 - bw, Math.max(8, px - bw * 0.65));
+          const by = Math.max(6, py - bh / 2);
+          return `
+            <g class="vmap-pin ${sel ? "is-selected" : ""}" data-h-stop="${s.idx}" role="button" tabindex="0" aria-label="站點 ${s.idx} ${esc(s.label)}">
+              ${sel ? `<rect x="${bx - 3}" y="${by - 3}" width="${bw + 6}" height="${bh + 6}" rx="14" class="vmap-pin-pulse" />` : ""}
+              <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="11" class="vmap-pin-body" stroke-width="2" />
+              <text x="${bx + bw / 2}" y="${by + 14.8}" text-anchor="middle" class="vmap-pin-num" font-size="10.2">① 海雲台出發 ↗</text>
+            </g>
+          `;
+        }
+
+        const r = (sel ? 12.2 : 10.4) * k;
+        return `
+          ${leader}
+          <g class="vmap-pin ${sel ? "is-selected" : ""}" transform="translate(${px},${py})" data-h-stop="${s.idx}" role="button" tabindex="0" aria-label="站點 ${s.idx} ${esc(s.label)}">
+            <circle r="${(18 * k).toFixed(1)}" fill="transparent" />
+            ${sel ? `<circle r="${(17.5 * k).toFixed(1)}" class="vmap-pin-pulse" />` : ""}
+            <circle r="${r.toFixed(2)}" class="vmap-pin-body" stroke-width="${(2.4 * k).toFixed(2)}" />
+            <text y="${(3.7 * k).toFixed(2)}" text-anchor="middle" class="vmap-pin-num" font-size="${(10.4 * k).toFixed(2)}">${s.idx}</text>
+          </g>
+        `;
+      })
+      .join("");
+
+    const naverBtn =
       targetItem && targetItem.naverQuery
-        ? `<a href="${naverUrl(targetItem.naverQuery)}" target="_blank" rel="noopener" class="action-pill btn-map-naver" style="padding:5px 10px">Naver ↗</a>`
+        ? `<a href="${naverUrl(targetItem.naverQuery)}" target="_blank" rel="noopener" class="rmap-naver-btn">Naver ↗</a>`
         : "";
 
+    const hasBridge = Boolean(dayMap.bridge);
+    const hasSubway = Boolean(dayMap.subway);
+    const hasRail = Boolean(dayMap.specialRail);
+
     wrap.innerHTML = `
-      <div class="horizon-card">
-        <div class="horizon-top-meta">
-          <span class="meta-tag">COASTAL ROUTE HORIZON · 今日海岸動線軸</span>
-          <span class="meta-hint">橫滑點選站點</span>
+      <section class="route-map-card" aria-label="今日路線與真實方位圖">
+        <div class="rmap-header">
+          <span class="meta-tag">TODAY'S ROUTE MAP · 今日路線與方位</span>
+          <div class="rmap-zoom-pills" role="group" aria-label="地圖視野切換">
+            ${presets
+              .map(
+                (zp) => `
+              <button type="button" class="rmap-zoom-btn ${zp.id === activePreset.id ? "is-active" : ""}" data-map-zoom="${esc(zp.id)}">
+                ${esc(zp.label)}
+              </button>`
+              )
+              .join("")}
+          </div>
         </div>
-        <div class="horizon-svg-stage">
-          ${renderDaySceneSvg(dayObj.sceneType)}
+
+        <div class="rmap-stage">
+          <svg viewBox="${esc(activePreset.vb)}" class="rmap-svg" role="img" aria-label="DAY 0${dayObj.day} ${esc(dayObj.area)} 互動路線地圖">
+            <rect x="-40" y="-40" width="680" height="440" class="vmap-sea" />
+            <path d="${dayMap.land}" class="vmap-land" stroke-width="${(1.2 * k).toFixed(2)}" />
+            ${dayMap.park ? `<path d="${dayMap.park}" class="vmap-park" />` : ""}
+            ${dayMap.beach ? `<path d="${dayMap.beach}" class="vmap-beach" stroke-width="${(0.8 * k).toFixed(2)}" />` : ""}
+            ${dayMap.minor ? `<path d="${dayMap.minor}" class="vmap-minor" stroke-width="${(1.1 * k).toFixed(2)}" />` : ""}
+            ${dayMap.major ? `<path d="${dayMap.major}" class="vmap-major" stroke-width="${(2.0 * k).toFixed(2)}" />` : ""}
+            ${hasBridge ? `<path d="${dayMap.bridge}" class="vmap-bridge" stroke-width="${(2.8 * k).toFixed(2)}" />` : ""}
+            ${hasSubway ? `<path d="${dayMap.subway}" class="vmap-subway" stroke-width="${(1.7 * k).toFixed(2)}" stroke-dasharray="${(5 * k).toFixed(1)} ${(3 * k).toFixed(1)}" />` : ""}
+            ${hasRail ? `<path d="${dayMap.specialRail}" class="vmap-rail" stroke-width="${(2.0 * k).toFixed(2)}" stroke-dasharray="${(3.2 * k).toFixed(1)} ${(2.8 * k).toFixed(1)}" />` : ""}
+            <polyline points="${routePts}" class="vmap-route" stroke-width="${(2.3 * k).toFixed(2)}" stroke-dasharray="${(6 * k).toFixed(1)} ${(4 * k).toFixed(1)}" />
+            ${labelsSvg}
+            ${pinsSvg}
+          </svg>
+          <span class="rmap-badge">REAL GPS · 離線向量地圖</span>
         </div>
-        <div class="horizon-stops-rail" role="tablist" aria-label="當日動線站點">
+
+        <div class="rmap-legend" aria-hidden="true">
+          <span class="rmap-leg-item"><i class="leg-line"></i>今日動線</span>
+          ${hasSubway ? `<span class="rmap-leg-item"><i class="leg-line leg-subway"></i>地鐵線</span>` : ""}
+          ${hasBridge ? `<span class="rmap-leg-item"><i class="leg-line leg-bridge"></i>跨海大橋</span>` : ""}
+          ${hasRail ? `<span class="rmap-leg-item"><i class="leg-line leg-rail"></i>${dayObj.day === 3 ? "海上纜車" : "藍線膠囊軌道"}</span>` : ""}
+        </div>
+
+        <div class="rmap-stops-grid" role="tablist" aria-label="當日站點編號清單">
           ${stops
             .map((s) => {
               const sel = s.idx === active.idx;
               return `
-                <button type="button" class="h-stop-pill ${sel ? "is-selected" : ""}" data-h-stop="${s.idx}">
-                  <span class="h-stop-no">${s.idx}</span>
-                  <span class="h-stop-text">
-                    <span class="h-stop-lbl">${esc(s.label)}</span>
-                    <span class="h-stop-sub">${esc(s.sub)}</span>
-                  </span>
+                <button type="button" role="tab" aria-selected="${sel}" class="rmap-chip ${sel ? "is-selected" : ""}" data-h-stop="${s.idx}">
+                  <span class="rmap-chip-no">${s.idx}</span>
+                  <span class="rmap-chip-lbl">${esc(s.short || s.label)}</span>
                 </button>
               `;
             })
             .join("")}
         </div>
-        <div class="horizon-preview-bar">
-          <div class="hp-left">
-            <span class="hp-tag">STOP 0${active.idx} · ${esc(targetItem ? targetItem.time : "")}</span>
-            <span class="hp-title">${esc(targetItem ? targetItem.title : active.label)}</span>
+
+        <div class="rmap-jump-bar">
+          <div class="rmap-jump-info">
+            <span class="rmap-jump-title">#${active.idx} ${esc(targetItem ? targetItem.title : active.label)}</span>
+            <span class="rmap-jump-meta">· ${esc(targetItem ? targetItem.time : active.time)}</span>
           </div>
-          <div class="hp-actions">
-            <button type="button" class="action-pill" style="padding:5px 11px" data-scroll-item="${esc(active.targetId)}">定位卡片 ↓</button>
-            ${mapBtn}
+          <div class="rmap-jump-actions">
+            ${naverBtn}
+            <button type="button" class="rmap-jump-btn" data-scroll-item="${esc(active.targetId)}">跳至卡片 ↓</button>
           </div>
         </div>
-      </div>
+      </section>
     `;
   }
 
@@ -1363,10 +1459,30 @@
         return;
       }
 
+      const mapZoomBtn = e.target.closest("[data-map-zoom]");
+      if (mapZoomBtn) {
+        state.mapZoomId = mapZoomBtn.dataset.mapZoom || "all";
+        const dayObj = DATA.days.find((d) => d.day === state.day);
+        if (dayObj) renderHorizonExplorer(dayObj);
+        return;
+      }
+
       const hStop = e.target.closest("[data-h-stop]");
       if (hStop) {
-        state.selectedStopIdx = parseInt(hStop.dataset.hStop, 10);
+        const nextIdx = parseInt(hStop.dataset.hStop, 10);
+        state.selectedStopIdx = nextIdx;
         const dayObj = DATA.days.find((d) => d.day === state.day);
+        const dayMap = dayObj && (window.BUSAN_DAY_MAPS || {})[String(dayObj.day)];
+        if (dayMap && state.mapZoomId !== "all") {
+          const preset = (dayMap.zoomPresets || []).find((p) => p.id === state.mapZoomId);
+          const stopObj = (dayMap.stops || []).find((s) => s.idx === nextIdx);
+          if (preset && stopObj) {
+            const [vx, vy, vw, vh] = preset.vb.split(/\s+/).map(Number);
+            if (stopObj.gx < vx || stopObj.gx > vx + vw || stopObj.gy < vy || stopObj.gy > vy + vh) {
+              state.mapZoomId = "all";
+            }
+          }
+        }
         if (dayObj) renderHorizonExplorer(dayObj);
         return;
       }

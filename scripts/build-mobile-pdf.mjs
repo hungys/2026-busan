@@ -13,10 +13,13 @@ const TMP_HTML = path.join(TMP_DIR, "mobile-handbook.html");
 const CHROME_PROFILE = path.join(TMP_DIR, "chrome-profile");
 
 const dataCode = fs.readFileSync(path.join(ROOT, "assets/data.js"), "utf8");
+const dayMapsCode = fs.readFileSync(path.join(ROOT, "assets/day-maps.js"), "utf8");
 const sandbox = { window: {} };
 vm.createContext(sandbox);
 vm.runInContext(dataCode, sandbox);
+vm.runInContext(dayMapsCode, sandbox);
 const DATA = sandbox.window.BUSAN_DATA;
+const DAY_MAPS = sandbox.window.BUSAN_DAY_MAPS || {};
 
 function esc(s) {
   return String(s ?? "")
@@ -198,8 +201,77 @@ function renderPdfHtml() {
     })
     .join("");
 
+function renderPdfDayRouteMap(d) {
+  const m = DAY_MAPS[String(d.day)];
+  if (!m) return "";
+  const stops = m.stops || [];
+  const routePts = stops.map((s) => `${s.gx},${s.gy}`).join(" ");
+  const labelsSvg = (m.labels || [])
+    .map((lb) => {
+      const fill = lb.kind === "sea" ? "#1A688B" : lb.kind === "sub" ? "#1B7A4E" : "#395367";
+      return `<text x="${lb.x}" y="${lb.y}" text-anchor="middle" font-size="11" font-weight="700" fill="${fill}" stroke="#FFFFFF" stroke-width="3" paint-order="stroke">${esc(lb.text)}</text>`;
+    })
+    .join("");
+  const pinsSvg = stops
+    .map((s, idx) => {
+      const fill = idx === 0 ? "#E05646" : "#10324A";
+      if (s.isOriginBadge) {
+        const bw = 98;
+        const bh = 22;
+        const bx = Math.min(592 - bw, Math.max(8, s.x - bw * 0.65));
+        const by = Math.max(6, s.y - bh / 2);
+        return `<g><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="11" fill="${fill}" stroke="#FFFFFF" stroke-width="2" /><text x="${bx + bw / 2}" y="${by + 14.8}" text-anchor="middle" font-size="10.2" font-weight="800" fill="#FFFFFF">① 海雲台出發 ↗</text></g>`;
+      }
+      const leader =
+        Math.hypot(s.x - s.gx, s.y - s.gy) > 2.2
+          ? `<line x1="${s.gx}" y1="${s.gy}" x2="${s.x}" y2="${s.y}" stroke="#10324A" stroke-width="1.2" opacity="0.45" />`
+          : "";
+      return `${leader}<g transform="translate(${s.x},${s.y})"><circle r="11" fill="${fill}" stroke="#FFFFFF" stroke-width="2.4" /><text y="3.8" text-anchor="middle" font-size="10.4" font-weight="800" fill="#FFFFFF">${s.idx}</text></g>`;
+    })
+    .join("");
+
+  const chipsHtml = stops
+    .map(
+      (s, idx) => `
+      <div class="pdf-rmap-chip">
+        <span class="pdf-rmap-no ${idx === 0 ? "is-first" : ""}">${s.idx}</span>
+        <span class="pdf-rmap-lbl">${esc(s.short || s.label)}</span>
+      </div>`
+    )
+    .join("");
+
+  return `
+    <div class="pdf-rmap-card avoid-break">
+      <div class="row-between" style="margin-bottom:5px">
+        <span class="kicker">TODAY'S ROUTE MAP · 今日路線與方位圖</span>
+        <span class="mono-muted">REAL GPS VECTOR</span>
+      </div>
+      <div class="pdf-rmap-stage">
+        <svg viewBox="0 0 600 360" style="display:block;width:100%;height:auto">
+          <rect width="600" height="360" fill="#CBE4F2" />
+          <path d="${m.land}" fill="#F9FBFD" stroke="#94BED6" stroke-width="1.2" />
+          ${m.park ? `<path d="${m.park}" fill="#E1F0E5" />` : ""}
+          ${m.beach ? `<path d="${m.beach}" fill="#F6E3BA" stroke="#E5CA8E" stroke-width="0.8" />` : ""}
+          ${m.minor ? `<path d="${m.minor}" fill="none" stroke="#E2EAF0" stroke-width="1.1" stroke-linecap="round" />` : ""}
+          ${m.major ? `<path d="${m.major}" fill="none" stroke="#CBD8E3" stroke-width="2.0" stroke-linecap="round" />` : ""}
+          ${m.bridge ? `<path d="${m.bridge}" fill="none" stroke="#E3935B" stroke-width="2.8" stroke-linecap="round" />` : ""}
+          ${m.subway ? `<path d="${m.subway}" fill="none" stroke="#2BA05A" stroke-width="1.7" stroke-dasharray="5 3" />` : ""}
+          ${m.specialRail ? `<path d="${m.specialRail}" fill="none" stroke="#D9534F" stroke-width="2.0" stroke-dasharray="3.2 2.8" />` : ""}
+          <polyline points="${routePts}" fill="none" stroke="#175E85" stroke-width="2.3" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" />
+          ${labelsSvg}
+          ${pinsSvg}
+        </svg>
+      </div>
+      <div class="pdf-rmap-grid">
+        ${chipsHtml}
+      </div>
+    </div>
+  `;
+}
+
   const daysSectionsHtml = DATA.days
     .map((d) => {
+      const routeMapHtml = renderPdfDayRouteMap(d);
       const itemsHtml = d.items.map((it) => renderPdfScheduleItem(it)).join("");
       return `
         <section class="page-break">
@@ -218,6 +290,7 @@ function renderPdfHtml() {
               <div style="margin-top:3px"><strong>穿搭公式：</strong>${esc(d.weather.outfit)}</div>
             </div>
           </div>
+          ${routeMapHtml}
           <div class="feed-stack">
             ${itemsHtml}
           </div>
@@ -437,6 +510,60 @@ function renderPdfHtml() {
     }
 
     .feed-stack { display: flex; flex-direction: column; gap: 9px; }
+
+    /* Daily Vector Route Map Card in PDF */
+    .pdf-rmap-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(15,61,94,0.14);
+      border-radius: 13px;
+      padding: 9px 10px 10px;
+      margin-bottom: 10px;
+    }
+    .pdf-rmap-stage {
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid rgba(15,61,94,0.18);
+      margin-bottom: 7px;
+      background: #CBE4F2;
+    }
+    .pdf-rmap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 5px;
+    }
+    .pdf-rmap-chip {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3.5px 6px;
+      border-radius: 7px;
+      background: #F3F8FB;
+      border: 1px solid rgba(15,61,94,0.1);
+      min-width: 0;
+    }
+    .pdf-rmap-no {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #10324A;
+      color: #FFFFFF;
+      font-family: "SF Mono", monospace;
+      font-size: 7.8px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pdf-rmap-no.is-first { background: #E05646; }
+    .pdf-rmap-lbl {
+      font-size: 8.8px;
+      font-weight: 700;
+      color: #0F2336;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     /* Ticket Card in PDF */
     .tk-card {
