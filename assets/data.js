@@ -15,11 +15,11 @@ window.BUSAN_DATA = {
 
   overviewPins: [
     { id: "pin-airport", day: 1, x: 21, y: 22, code: "D1·D4", label: "金海機場" },
-    { id: "pin-jeonpo", day: 2, x: 47, y: 31, code: "D2 AM", label: "西面・田浦" },
-    { id: "pin-haeundae", day: 1, x: 75, y: 25, code: "D1·D4", label: "海雲台" },
+    { id: "pin-jeonpo", day: 2, x: 47, y: 31, code: "D2 NOON", label: "西面・田浦" },
+    { id: "pin-haeundae", day: 1, x: 75, y: 25, code: "D1·D4", label: "海雲台・海理團" },
     { id: "pin-gamcheon", day: 3, x: 21, y: 57, code: "D3 AM", label: "甘川・松島" },
     { id: "pin-gwangalli", day: 2, x: 56, y: 56, code: "D2 PM", label: "廣安大橋" },
-    { id: "pin-cheongsapo", day: 4, x: 83, y: 50, code: "D4 AM", label: "青沙浦膠囊" },
+    { id: "pin-cheongsapo", day: 2, x: 83, y: 50, code: "D2 AM", label: "青沙浦膠囊" },
     { id: "pin-yeongdo", day: 3, x: 36, y: 82, code: "D3 PM", label: "影島・南浦" }
   ],
 
@@ -62,8 +62,20 @@ window.BUSAN_DATA = {
       motif: "sparkle"
     },
     {
-      id: "cut-jeonpo",
+      id: "cut-skycapsule",
       frameNo: "04",
+      day: 2,
+      dateTag: "2026.12.29",
+      title: "青沙浦天空膠囊列車",
+      kr: "해운대 스카이캡슐",
+      en: "BLUELINE SKY CAPSULE",
+      img: "./assets/spots/sky-capsule.jpg",
+      gradient: "linear-gradient(135deg, #E05646 0%, #2D6E5E 100%)",
+      motif: "capsule"
+    },
+    {
+      id: "cut-jeonpo",
+      frameNo: "05",
       day: 2,
       dateTag: "2026.12.29",
       title: "田浦咖啡與選物街",
@@ -75,7 +87,7 @@ window.BUSAN_DATA = {
     },
     {
       id: "cut-gwangan",
-      frameNo: "05",
+      frameNo: "06",
       day: 2,
       dateTag: "2026.12.29",
       title: "廣安大橋魔幻暮色",
@@ -87,7 +99,7 @@ window.BUSAN_DATA = {
     },
     {
       id: "cut-gamcheon",
-      frameNo: "06",
+      frameNo: "07",
       day: 3,
       dateTag: "2026.12.30",
       title: "甘川洞彩繪山城",
@@ -99,7 +111,7 @@ window.BUSAN_DATA = {
     },
     {
       id: "cut-huinnyeoul",
-      frameNo: "07",
+      frameNo: "08",
       day: 3,
       dateTag: "2026.12.30",
       title: "松島纜車・白淺灘海岸",
@@ -108,18 +120,6 @@ window.BUSAN_DATA = {
       img: "./assets/spots/songdo-huinnyeoul.jpg",
       gradient: "linear-gradient(135deg, #1D658C 0%, #7CC2D6 100%)",
       motif: "cablecar"
-    },
-    {
-      id: "cut-skycapsule",
-      frameNo: "08",
-      day: 4,
-      dateTag: "2026.12.31",
-      title: "青沙浦天空膠囊列車",
-      kr: "해운대 스카이캡슐",
-      en: "BLUELINE SKY CAPSULE",
-      img: "./assets/spots/sky-capsule.jpg",
-      gradient: "linear-gradient(135deg, #E05646 0%, #2D6E5E 100%)",
-      motif: "capsule"
     }
   ],
 
@@ -152,10 +152,10 @@ window.BUSAN_DATA = {
     },
     {
       id: "sum-capsule",
-      day: "12/31 (THU) 08:30~09:00",
+      day: "12/29 (TUE) 08:30~09:00",
       category: "BLUELINE PARK",
       title: "天空膠囊列車（青沙浦 → 尾浦）",
-      detail: "已預約 08:30~09:00 早場海岸單軌班次，建議提前 15 分鐘抵達青沙浦站二樓",
+      detail: "已預約 12/29 早場 08:30~09:00 海岸單軌班次，建議提前 15 分鐘抵達青沙浦站二樓",
       naverQuery: "해운대블루라인파크 청사포정거장",
       googleQuery: "Haeundae Blueline Park Cheongsapo Station",
       taxiDestId: "dest-cheongsapo",
@@ -183,9 +183,18 @@ window.BUSAN_DATA = {
       intro: "針對行程預計搭乘計程車的 5 段路線整理，左右滑動即可遞給司機看或一鍵複製韓文地址",
       destinations: [
         {
+          id: "dest-cheongsapo",
+          stepTag: "DAY 02 · 海雲台 ➔ 青沙浦膠囊",
+          short: "① 青沙浦膠囊列車",
+          krTitle: "해운대 블루라인파크 청사포정거장",
+          krSub: "스카이캡슐 탑승장 (청사포)",
+          address: "부산광역시 해운대구 청사포로 116",
+          zhHint: "D2 (12/29) 早晨 08:00–08:05 由海雲台飯店搭計程車約 10 分鐘直達青沙浦乘車處（銜接 08:30~09:00 班次）"
+        },
+        {
           id: "dest-gamcheon",
           stepTag: "DAY 03 · 土城站 ➔ 甘川洞",
-          short: "① 甘川洞文化村",
+          short: "② 甘川洞文化村",
           krTitle: "감천문화마을 입구 (관광안내소)",
           krSub: "감정초등학교 앞 하차",
           address: "부산광역시 사하구 감내2로 203",
@@ -194,7 +203,7 @@ window.BUSAN_DATA = {
         {
           id: "dest-songdo",
           stepTag: "DAY 03 · 甘川洞 ➔ 松島纜車",
-          short: "② 松島海上纜車",
+          short: "③ 松島海上纜車",
           krTitle: "송도해상케이블카 (송도베이스테이션)",
           krSub: "송도해수욕장 동쪽 승강장",
           address: "부산광역시 서구 송도해변로 171",
@@ -203,7 +212,7 @@ window.BUSAN_DATA = {
         {
           id: "dest-burgeryo",
           stepTag: "DAY 03 · 松島 ➔ 影島 Burger Yo",
-          short: "③ Burger Yo (白淺灘)",
+          short: "④ Burger Yo (白淺灘)",
           krTitle: "버거요 부산본점 (흰여울문화마을)",
           krSub: "영도구 절영로 해안산책로 입구",
           address: "부산광역시 영도구 절영로 222",
@@ -212,20 +221,11 @@ window.BUSAN_DATA = {
         {
           id: "dest-nampo",
           stepTag: "DAY 03 · 影島 ➔ 南浦雪濃湯",
-          short: "④ 南浦雪濃湯",
+          short: "⑤ 南浦雪濃湯",
           krTitle: "남포설렁탕 (남포동)",
           krSub: "중구 구덕로 · 남포역·광복로 인근",
           address: "부산광역시 중구 구덕로34번길 5",
           zhHint: "D3 傍晚由影島 Cafe Age 搭計程車跨影島大橋約 10–12 分鐘直達南浦雪濃湯"
-        },
-        {
-          id: "dest-cheongsapo",
-          stepTag: "DAY 04 · 海雲台 ➔ 青沙浦膠囊",
-          short: "⑤ 青沙浦膠囊列車",
-          krTitle: "해운대 블루라인파크 청사포정거장",
-          krSub: "스카이캡슐 탑승장 (청사포)",
-          address: "부산광역시 해운대구 청사포로 116",
-          zhHint: "D4 早晨 08:00–08:05 由海雲台飯店搭計程車約 10 分鐘直達青沙浦乘車處（銜接 08:30~09:00 班次）"
         }
       ],
       politeExtras: [
@@ -283,7 +283,7 @@ window.BUSAN_DATA = {
       area: "海雲台",
       shortTitle: "海雲台・摩天燈海",
       title: "初抵釜山・海雲台摩天海景與冬季燈光節",
-      summary: "早班星宇航空飛抵釜山金海機場，入住海雲台龜南路連泊飯店，一路串聯松阪豬頸肉湯飯、三麗鷗粉紅獨棟地標、百樓高空觀景台、市場現煎糖餅與沙灘燈光節。",
+      summary: "早班星宇航空飛抵釜山金海機場，搭輕軌轉地鐵入住海雲台龜南路連泊飯店，一路串聯松阪豬頸肉湯飯、海雲台白沙灣、百樓高空觀景台、市場現煎糖餅與沙灘燈光節。",
       highlights: ["JX900 早班機", "水邊最高豬肉湯飯", "釜山 X the SKY", "海雲台燈光節", "60鷄炸雞"],
       sceneType: "haeundae-skyline",
       horizonLabel: "PUS AIRPORT ── GUNAM-RO ── HAEUNDAE BEACH ── LCT 100F",
@@ -302,12 +302,11 @@ window.BUSAN_DATA = {
         { idx: 1, targetId: "d1-flight-out", label: "星宇 JX900", sub: "08:25 TPE" },
         { idx: 2, targetId: "d1-hotel", label: "JB Plus", sub: "龜南路連泊" },
         { idx: 3, targetId: "d1-gukbap", label: "豬肉湯飯", sub: "松阪豬頸肉" },
-        { idx: 4, targetId: "d1-sanrio", label: "三麗鷗", sub: "粉紅獨棟" },
-        { idx: 5, targetId: "d1-beach", label: "海雲台沙灘", sub: "白沙海鷗" },
-        { idx: 6, targetId: "d1-xthesky", label: "X the SKY", sub: "100F 觀景" },
-        { idx: 7, targetId: "d1-market", label: "市場糖餅", sub: "黑糖起司" },
-        { idx: 8, targetId: "d1-lightfest", label: "燈光節", sub: "沙灘光海" },
-        { idx: 9, targetId: "d1-chicken", label: "60鷄炸雞", sub: "CCC 炸雞" }
+        { idx: 4, targetId: "d1-beach", label: "海雲台沙灘", sub: "白沙海鷗" },
+        { idx: 5, targetId: "d1-xthesky", label: "X the SKY", sub: "100F 觀景" },
+        { idx: 6, targetId: "d1-market", label: "市場糖餅", sub: "黑糖起司" },
+        { idx: 7, targetId: "d1-lightfest", label: "燈光節", sub: "沙灘光海" },
+        { idx: 8, targetId: "d1-chicken", label: "60鷄炸雞", sub: "CCC 炸雞" }
       ],
       items: [
         {
@@ -376,7 +375,7 @@ window.BUSAN_DATA = {
           title: "JB Plus Hotel",
           subtitle: "해운대 JB플러스호텔 · 寄放行李與入住確認",
           transit: { mode: "lightrail", tag: "🚇 輕軌＋地鐵", route: "釜山金海輕軌：機場–沙上 ➔ 地鐵 2 號線：沙上–海雲台（5 號出口步行約 4 分鐘）" },
-          desc: "位於海雲台站 5 號出口（設有地面直通電梯）步行約 4 分鐘的龜南路靜巷核心地段，全程三晚連泊免搬行李，步行即可抵達豬肉湯飯、三麗鷗、傳統市場與海雲台白沙灘。",
+          desc: "位於海雲台站 5 號出口（設有地面直通電梯）步行約 4 分鐘的龜南路靜巷核心地段，全程三晚連泊免搬行李，步行即可抵達豬肉湯飯、傳統市場與海雲台白沙灘。",
           codes: [
             { label: "韓文地址", value: "부산광역시 해운대구 구남로12번길 22" }
           ],
@@ -405,34 +404,17 @@ window.BUSAN_DATA = {
           ]
         },
         {
-          id: "d1-sanrio",
-          time: "14:30",
-          phase: "midday",
-          period: "AFTERNOON",
-          cat: "shop",
-          catLabel: "SELECT · 主題選物",
-          title: "海雲台三麗鷗粉絲俱樂部",
-          subtitle: "산리오러버스클럽 해운대 · 龜南路粉紅獨棟地標",
-          transit: { mode: "walk", tag: "🚶 步行", route: "由豬肉湯飯沿龜南路步行約 2 分鐘" },
-          desc: "整棟粉紅色外觀的夢幻三麗鷗主題空間！1 樓為官方限定周邊選物與點餐區，2–3 樓佈滿人魚漢頓、Hello Kitty、大耳狗、庫洛米與美樂蒂等超人氣角色打卡場景。",
-          naverQuery: "산리오러버스클럽 해운대",
-          googleQuery: "Sanrio Lovers Club Haeundae",
-          links: [
-            { label: "IG 實景貼文 ↗", url: "https://www.instagram.com/p/Dc4qlfbH6W3/" }
-          ]
-        },
-        {
           id: "d1-beach",
           cardStyle: "poster",
           posterTag: "COASTAL FEATURE 01 · 해운대해수욕장",
-          time: "15:30",
+          time: "15:00",
           phase: "sunset",
           period: "COAST",
           cat: "sight",
           catLabel: "BEACH · 海岸地標",
           title: "海雲台海水浴場",
           subtitle: "해운대해수욕장 · 冬陽白沙灣與摩天天際線",
-          transit: { mode: "walk", tag: "🚶 步行", route: "沿龜南路直行約 4 分鐘即達沙灘廣場" },
+          transit: { mode: "walk", tag: "🚶 步行", route: "由豬肉湯飯沿龜南路直行約 5 分鐘即達沙灘廣場" },
           art: {
             src: "./assets/spots/haeundae-xthesky.jpg",
             caption: "海雲台新月白沙灣、冬季燈光節光廊與 LCT 釜山 X the SKY 摩天大樓夕照"
@@ -546,52 +528,91 @@ window.BUSAN_DATA = {
       dateFull: "12/29 (二)",
       weekday: "TUE",
       isoDate: "2026-12-29",
-      krArea: "전포 · 광안리",
-      enArea: "JEONPO & GWANGAN BRIDGE",
-      area: "田浦・廣安里",
-      shortTitle: "田浦・廣安大橋",
-      title: "文青田浦選物漫遊・廣安里跨海大橋暮色",
-      summary: "早晨享用奶油布里歐厚蛋吐司，搭地鐵前往西面田浦咖啡街逛獨立文創與法式鹹薄餅早午餐；午後轉往廣安里逛店貓選物店，在跨海大橋第一排海景享用海鮮刀削麵。",
-      highlights: ["EGG DROP", "田浦 Object & AVIVERE", "Your Type 早午餐", "廣安大橋夕照", "Nasari 海鮮刀削麵"],
+      krArea: "청사포 · 전포 · 광안리",
+      enArea: "SKY CAPSULE, JEONPO & GWANGAN",
+      area: "膠囊・田浦・廣安",
+      shortTitle: "膠囊・田浦・廣安大橋",
+      title: "晨光天空膠囊列車・田浦文創選物與廣安大橋暮色",
+      summary: "把握晴朗早晨從青沙浦搭乘復古彩色天空膠囊列車沿高架海岸駛向尾浦，品嚐剛出爐自然島鹽麵包；隨後搭地鐵前往田浦咖啡街逛獨立文創與法式鹹薄餅早午餐，午後轉往廣安里逛店貓選物店，在跨海大橋第一排海景享用海鮮刀削麵。",
+      highlights: ["08:30 天空膠囊列車", "自然島鹽麵包", "田浦 Object & AVIVERE", "Your Type 早午餐", "廣安大橋夕照", "Nasari 海鮮刀削麵"],
       sceneType: "gwangan-bridge",
-      horizonLabel: "HAEUNDAE ── JEONPO CAFE STREET ── GWANGALLI BEACH & BRIDGE",
+      horizonLabel: "CHEONGSAPO CAPSULE ── MIPO ── JEONPO ── GWANGAN BRIDGE",
       weather: {
-        location: "田浦・廣安里 · 광안리",
+        location: "青沙浦・田浦・廣安里 · 광안리",
         lat: 35.1532,
         lon: 129.1186,
         fallbackDesc: "晴時多雲",
         fallbackMin: 1,
         fallbackMax: 8,
         fallbackRain: 10,
-        windNote: "廣安里傍晚海風清冽 · 體感約 -1~4°C",
-        outfit: "質感大衣＋保暖針織毛衣（田浦室內選物店與咖啡廳溫暖好逛，傍晚廣安里海邊拍照圍上圍巾）"
+        windNote: "早晨膠囊車廂遮風通透 · 傍晚廣安里海風清冽（體感約 -1~4°C）",
+        outfit: "質感大衣＋保暖針織毛衣（晨間陽光通透極適合在膠囊車廂拍照，傍晚廣安里海邊圍上圍巾）"
       },
       horizonStops: [
-        { idx: 1, targetId: "d2-eggdrop", label: "EGG DROP", sub: "厚蛋吐司" },
-        { idx: 2, targetId: "d2-jeonpo", label: "田浦咖啡街", sub: "Object·AVIVERE" },
-        { idx: 3, targetId: "d2-yourtype", label: "Your Type", sub: "法式鹹薄餅" },
-        { idx: 4, targetId: "d2-cosymosy", label: "Cosy Mosy", sub: "店貓選物" },
-        { idx: 5, targetId: "d2-gwangalli", label: "廣安里海灘", sub: "廣安大橋暮色" },
-        { idx: 6, targetId: "d2-nasari", label: "Nasari食堂", sub: "海鮮刀削麵" }
+        { idx: 1, targetId: "d2-capsule", label: "天空膠囊列車", sub: "08:30 青沙浦" },
+        { idx: 2, targetId: "d2-saltbread", label: "自然島鹽麵包", sub: "09:00 首爐" },
+        { idx: 3, targetId: "d2-jeonpo", label: "田浦咖啡街", sub: "Object·AVIVERE" },
+        { idx: 4, targetId: "d2-yourtype", label: "Your Type", sub: "法式鹹薄餅" },
+        { idx: 5, targetId: "d2-cosymosy", label: "Cosy Mosy", sub: "店貓選物" },
+        { idx: 6, targetId: "d2-gwangalli", label: "廣安里海灘", sub: "廣安大橋暮色" },
+        { idx: 7, targetId: "d2-nasari", label: "Nasari食堂", sub: "海鮮刀削麵" }
       ],
       items: [
         {
-          id: "d2-eggdrop",
-          time: "09:30",
+          id: "d2-capsule",
+          cardStyle: "poster-ticket",
+          posterTag: "SIGNATURE RIDE · 해운대 블루라인파크",
+          ticketMeta: {
+            type: "BLUELINE PARK · SKY CAPSULE TICKET",
+            fromCode: "청사포",
+            fromName: "青沙浦站 CHEONGSAPO",
+            toCode: "미포",
+            toName: "尾浦站 MIPO · 30 MIN",
+            flightNo: "08:30",
+            serial: "BLP-1229-0830-0900"
+          },
+          time: "08:30",
+          phase: "morning",
+          period: "08:30–09:00",
+          cat: "sight",
+          catLabel: "SKY CAPSULE · 膠囊列車",
+          badge: "已預約 08:30~09:00",
+          badgeTone: "coral",
+          title: "天空膠囊列車（青沙浦 → 尾浦）",
+          subtitle: "해운대 블루라인파크 스카이캡슐 · 청사포 → 미포",
+          transit: { mode: "taxi", tag: "🚕 計程車前往乘車處", route: "08:00 由海雲台飯店搭計程車直達青沙浦站（約 10 分鐘）" },
+          art: {
+            src: "./assets/spots/sky-capsule.jpg",
+            caption: "青沙浦紅白雙子燈塔與行駛於高架海岸軌道的復古彩色天空膠囊列車"
+          },
+          desc: "釜山最具代表性的海岸夢幻體驗！搭乘獨立包廂的復古四色天空膠囊列車，沿著離地 7–10 公尺的高架海岸單軌，從青沙浦紅白雙子燈塔緩緩駛向海雲台尾浦（全程約 30 分鐘）。早晨東向晨光灑落海面，且「青沙浦→尾浦」方向正好位於靠海第一排外側軌道，海景視野完全無遮擋！",
+          tip: "預約時段為 12/29 08:30~09:00，建議 08:00–08:05 從飯店搭 Uber / Kakao T 出發（車程約 10 分鐘即達青沙浦乘車處），提前 15 分鐘抵達二樓驗票口候車。",
+          cutId: "cut-skycapsule",
+          naverQuery: "해운대블루라인파크 청사포정거장",
+          googleQuery: "Haeundae Blueline Park Cheongsapo Station",
+          taxiDestId: "dest-cheongsapo",
+          links: [
+            { label: "搭乘攻略介紹 ↗", url: "https://bobbytravel.tw/sky-capsule/" }
+          ]
+        },
+        {
+          id: "d2-saltbread",
+          time: "09:05",
           phase: "morning",
           period: "MORNING",
           cat: "food",
-          catLabel: "BREAKFAST · 早晨吐司",
-          title: "EGG DROP 海雲台店",
-          subtitle: "에그드랍 해운대점 · 奶油布里歐厚蛋吐司",
-          transit: { mode: "walk", tag: "🚶 步行", route: "由 JB Plus Hotel 步行約 3 分鐘（海雲台站 7 號出口旁）" },
-          desc: "位於海雲台站 7 號出口旁 Felix Hotel 一樓，金黃香煎奶油布里歐吐司夾入滑嫩歐姆炒蛋、培根起司與特製甜鹹醬汁，搭配熱拿鐵開啟早晨。",
-          tip: "自助點餐機可切換中文介面，支援信用卡與 WOWPASS 感應付款；餐後直接由海雲台站搭地鐵 2 號線直達田浦站（約 25 分鐘）。",
-          naverQuery: "에그드랍 해운대점",
-          googleQuery: "EGG DROP Haeundae",
-          phraseTab: "cafe",
+          catLabel: "BAKERY · 出爐鹽可頌",
+          badge: "無現金刷卡店",
+          badgeTone: "gold",
+          title: "自然島鹽麵包",
+          subtitle: "자연도소금빵 in 해운대 · 尾浦站出站即達現烤海鹽奶油捲",
+          transit: { mode: "capsule", tag: "🚃 膠囊列車下車步行", route: "天空膠囊列車抵尾浦站後，下樓步行約 1 分鐘即達" },
+          desc: "膠囊列車約 09:00 抵達尾浦站，走下樓梯步行 1 分鐘就聞到撲鼻奶油香！嚴選法國頂級發酵奶油與天然海鹽烘烤，底部金黃酥脆、內裡柔軟拉絲。",
+          tip: "首爐 09:00 新鮮出爐時間完美銜接膠囊列車下車！統一以「一袋 4 顆」販售，自助點餐機僅收信用卡或 WOWPASS（不收現金）；買完可沿海雲台沙灘／龜南路散步至海雲台站搭地鐵前往田浦。",
+          naverQuery: "자연도소금빵in해운대",
+          googleQuery: "Jayeondo Salt Bread in Haeundae",
           links: [
-            { label: "食記介紹 ↗", url: "https://twobunnytravel.tw/egg-drop-busan/" }
+            { label: "食記介紹 ↗", url: "https://lizzzstyle.tw/saltbread-in-seaside/" }
           ]
         },
         {
@@ -605,9 +626,9 @@ window.BUSAN_DATA = {
           badgeTone: "coral",
           title: "田浦咖啡街 ＆ 文創選物巡禮",
           subtitle: "전포카페거리 · Object 西面店 ＆ AVIVERE Company select shop",
-          transit: { mode: "metro", tag: "🚇 地鐵 2 號線", route: "海雲台 → 田浦（6 號或 8 號出口出站即達，約 25 分鐘）" },
+          transit: { mode: "metro", tag: "🚇 地鐵 2 號線", route: "海雲台 → 田浦（6 號或 8 號出口出站即達，車程約 25 分鐘）" },
           desc: "由昔日五金工具街蛻變而成的釜山最潮設計街區！重點順遊韓國獨立插畫文創旗艦店「Object 西面店（오브젝트 서면점）」與田浦站 8 號出口旁的質感香氛服飾選品店「AVIVERE Company select shop（아비베르컴퍼니）」。",
-          tip: "地鐵 2 號線「田浦站」6 號或 8 號出口出站即達；多數選物店於 11:00–12:00 開門營業，剛好銜接逛街與早午餐。",
+          tip: "由尾浦步行約 14 分鐘至地鐵「海雲台站」搭 2 號線至「田浦站」6 號或 8 號出口；多數選物店於 11:00–12:00 開門營業，剛好銜接逛街與早午餐。",
           cutId: "cut-jeonpo",
           naverQuery: "전포카페거리",
           googleQuery: "Jeonpo Cafe Street Busan",
@@ -760,12 +781,13 @@ window.BUSAN_DATA = {
           cat: "food",
           catLabel: "BREAKFAST · 早晨吐司",
           title: "EGG DROP 海雲台店",
-          subtitle: "에그드랍 해운대점 · 出發西釜山前的暖心厚蛋吐司",
+          subtitle: "에그드랍 해운대점 · 奶油布里歐厚蛋吐司",
           transit: { mode: "walk", tag: "🚶 步行", route: "由 JB Plus Hotel 步行約 3 分鐘（海雲台站 7 號出口旁）" },
-          desc: "再次造訪飯店附近的 EGG DROP 嘗試不同口味（如蒜香培根起司或酪梨火腿），補充能量後由海雲台站搭地鐵前往西釜山展開山海巡禮。",
-          tip: "今日跨大區（海雲台 ⇄ 西釜山／南浦）利用地鐵 2 號線轉 1 號線避開市區車潮；西釜山與影島各景點間（土城站 → 甘川洞 → 松島纜車 → 影島 Burger Yo → 南浦雪濃湯）則搭配 Uber / Kakao T 計程車點對點接駁，省時又免爬坡！",
+          desc: "位於海雲台站 7 號出口旁 Felix Hotel 一樓，金黃香煎奶油布里歐吐司夾入滑嫩歐姆炒蛋、培根起司與特製甜鹹醬汁，搭配熱拿鐵補充能量後搭地鐵出發西釜山。",
+          tip: "自助點餐機可切換中文介面，支援信用卡與 WOWPASS；今日跨大區（海雲台 ⇄ 西釜山／南浦）搭地鐵 2 號線轉 1 號線，西釜山與影島各站間（土城站 → 甘川洞 → 松島纜車 → 影島 Burger Yo → 南浦雪濃湯）搭配計程車點對點接駁最省力！",
           naverQuery: "에그드랍 해운대점",
           googleQuery: "EGG DROP Haeundae",
+          phraseTab: "cafe",
           links: [
             { label: "食記介紹 ↗", url: "https://twobunnytravel.tw/egg-drop-busan/" }
           ]
@@ -950,136 +972,115 @@ window.BUSAN_DATA = {
       dateFull: "12/31 (四)",
       weekday: "THU",
       isoDate: "2026-12-31",
-      krArea: "청사포 · 해리단길",
-      enArea: "SKY CAPSULE & HOMEWARD",
-      area: "青沙浦・海雲台",
-      shortTitle: "膠囊列車・賦歸",
-      title: "歲末晨光天空膠囊列車・海理團街選品與溫暖賦歸",
-      summary: "2026 最後一日早晨，從青沙浦搭乘復古彩色天空膠囊列車沿高架海岸線駛向尾浦，品嚐剛出爐自然島鹽麵包；退房後漫步海理團街挑選手作奶油餅乾與設計選品，午餐享用清甜鱈魚湯，晚間搭星宇航空返台跨年。",
-      highlights: ["08:30 天空膠囊列車", "自然島鹽麵包", "LUFT MANSION", "BUSAN BADA SAND", "舒暢鱈魚湯", "JX903 返台"],
+      krArea: "해운대 · 해리단길",
+      enArea: "HAERIDAN-GIL & HOMEWARD",
+      area: "海理團・賦歸",
+      shortTitle: "海理團路・賦歸",
+      title: "海雲台悠閒早晨・三麗鷗與海理團路選品・鮮甜鱈魚湯賦歸",
+      summary: "2026 最後一日悠閒享用奶油布里歐厚蛋吐司，退房寄放行李後順遊龜南路三麗鷗粉紅獨棟地標，再漫步海理團路挑選原創設計選物與手作奶油夾心餅乾，午餐於舒暢鱈魚湯海雲台店暖胃收尾，晚間搭星宇航空返台跨年。",
+      highlights: ["EGG DROP 早餐", "三麗鷗俱樂部", "海理團路選物", "舒暢鱈魚湯海雲台店", "JX903 返台"],
       sceneType: "sky-capsule",
-      horizonLabel: "CHEONGSAPO LIGHTHOUSE ── SKY CAPSULE ── MIPO ── HAERIDAN-GIL ── PUS",
+      horizonLabel: "GUNAM-RO SANRIO ── HAERIDAN-GIL ── COD SOUP ── PUS AIRPORT",
       weather: {
-        location: "青沙浦・海雲台 · 청사포",
-        lat: 35.1613,
-        lon: 129.1921,
-        fallbackDesc: "晨光晴朗",
-        fallbackMin: 1,
-        fallbackMax: 8,
-        fallbackRain: 10,
-        windNote: "清晨青沙浦海邊微涼 · 膠囊車廂內遮風溫暖",
-        outfit: "保暖外套＋好穿脫內搭（晨間海面陽光通透極適合在膠囊車廂內拍照，返台機上舒適穿搭）"
+        location: "海雲台・海理團路 · 해리단길",
+        lat: 35.1634,
+        lon: 129.1589,
+        fallbackDesc: "陰天偶雨",
+        fallbackMin: 4,
+        fallbackMax: 10,
+        fallbackRain: 45,
+        windNote: "預報多雲陰天偶有微雨 · 三麗鷗、海理團路室內選物與熱湯行程從容不受影響",
+        outfit: "防潑水保暖外套＋隨身摺疊傘＋舒適內搭（全數站點皆在海雲台站周邊步行圈內，地鐵轉輕軌直達機場免淋雨）"
       },
       horizonStops: [
-        { idx: 1, targetId: "d4-capsule", label: "天空膠囊列車", sub: "08:30 青沙浦" },
-        { idx: 2, targetId: "d4-saltbread", label: "自然島鹽麵包", sub: "09:00 首爐" },
-        { idx: 3, targetId: "d4-checkout", label: "退房寄行李", sub: "JB Plus" },
-        { idx: 4, targetId: "d4-luft", label: "LUFT MANSION", sub: "海理團街" },
+        { idx: 1, targetId: "d4-eggdrop", label: "EGG DROP", sub: "厚蛋吐司" },
+        { idx: 2, targetId: "d4-checkout", label: "退房寄行李", sub: "JB Plus" },
+        { idx: 3, targetId: "d4-sanrio", label: "三麗鷗", sub: "粉紅獨棟" },
+        { idx: 4, targetId: "d4-luft", label: "LUFT MANSION", sub: "海理團路" },
         { idx: 5, targetId: "d4-badasand", label: "BADA SAND", sub: "奶油夾心餅" },
-        { idx: 6, targetId: "d4-codsoup", label: "舒暢鱈魚湯", sub: "尾浦鮮鱈魚" },
+        { idx: 6, targetId: "d4-codsoup", label: "舒暢鱈魚湯", sub: "海雲台店" },
         { idx: 7, targetId: "d4-flight-back", label: "星宇 JX903", sub: "18:55 PUS" }
       ],
       items: [
         {
-          id: "d4-capsule",
-          cardStyle: "poster-ticket",
-          posterTag: "SIGNATURE RIDE · 해운대 블루라인파크",
-          ticketMeta: {
-            type: "BLUELINE PARK · SKY CAPSULE TICKET",
-            fromCode: "청사포",
-            fromName: "青沙浦站 CHEONGSAPO",
-            toCode: "미포",
-            toName: "尾浦站 MIPO · 30 MIN",
-            flightNo: "08:30",
-            serial: "BLP-1231-0830-0900"
-          },
-          time: "08:30",
-          phase: "morning",
-          period: "08:30–09:00",
-          cat: "sight",
-          catLabel: "SKY CAPSULE · 膠囊列車",
-          badge: "已預約 08:30~09:00",
-          badgeTone: "coral",
-          title: "天空膠囊列車（青沙浦 → 尾浦）",
-          subtitle: "해운대 블루라인파크 스카이캡슐 · 청사포 → 미포",
-          transit: { mode: "taxi", tag: "🚕 計程車前往乘車處", route: "08:00 由海雲台飯店搭計程車直達青沙浦站（約 10 分鐘）" },
-          art: {
-            src: "./assets/spots/sky-capsule.jpg",
-            caption: "青沙浦紅白雙子燈塔與行駛於高架海岸軌道的復古彩色天空膠囊列車"
-          },
-          desc: "釜山最具代表性的海岸夢幻體驗！搭乘獨立包廂的復古四色天空膠囊列車，沿著離地 7–10 公尺的高架海岸單軌，從青沙浦紅白雙子燈塔緩緩駛向海雲台尾浦（全程約 30 分鐘）。早晨東向晨光灑落海面，且「青沙浦→尾浦」方向正好位於靠海第一排外側軌道，海景視野完全無遮擋！",
-          tip: "預約時段為 08:30~09:00，建議 08:00–08:05 從飯店搭 Uber / Kakao T 出發（車程約 10 分鐘即達青沙浦乘車處），提前 15 分鐘抵達二樓驗票口候車。",
-          cutId: "cut-skycapsule",
-          naverQuery: "해운대블루라인파크 청사포정거장",
-          googleQuery: "Haeundae Blueline Park Cheongsapo Station",
-          taxiDestId: "dest-cheongsapo",
-          links: [
-            { label: "搭乘攻略介紹 ↗", url: "https://bobbytravel.tw/sky-capsule/" }
-          ]
-        },
-        {
-          id: "d4-saltbread",
-          time: "09:05",
+          id: "d4-eggdrop",
+          time: "09:00",
           phase: "morning",
           period: "MORNING",
           cat: "food",
-          catLabel: "BAKERY · 出爐鹽可頌",
-          badge: "無現金刷卡店",
-          badgeTone: "gold",
-          title: "自然島鹽麵包",
-          subtitle: "자연도소금빵 in 해운대 · 尾浦站出站即達現烤海鹽奶油捲",
-          transit: { mode: "capsule", tag: "🚃 膠囊列車下車步行", route: "天空膠囊列車抵尾浦站後，下樓步行約 1 分鐘即達" },
-          desc: "膠囊列車約 09:00 抵達尾浦站，走下樓梯步行 1 分鐘就聞到撲鼻奶油香！嚴選法國頂級發酵奶油與天然海鹽烘烤，底部金黃酥脆、內裡柔軟拉絲。",
-          tip: "首爐 09:00 新鮮出爐時間完美銜接膠囊列車下車！統一以「一袋 4 顆」販售，自助點餐機僅收信用卡或 WOWPASS（不收現金）。",
-          naverQuery: "자연도소금빵in해운대",
-          googleQuery: "Jayeondo Salt Bread in Haeundae",
+          catLabel: "BREAKFAST · 早晨吐司",
+          title: "EGG DROP 海雲台店",
+          subtitle: "에그드랍 해운대점 · 歲末早晨暖心奶油布里歐厚蛋吐司",
+          transit: { mode: "walk", tag: "🚶 步行", route: "由 JB Plus Hotel 步行約 3 分鐘（海雲台站 7 號出口旁）" },
+          desc: "歲末最後一天睡飽後，步行至飯店附近的 EGG DROP 嘗試不同口味（如蒜香培根起司或酪梨火腿），配上一杯熱拿鐵悠閒開啟早晨。",
+          naverQuery: "에그드랍 해운대점",
+          googleQuery: "EGG DROP Haeundae",
+          phraseTab: "cafe",
           links: [
-            { label: "食記介紹 ↗", url: "https://lizzzstyle.tw/saltbread-in-seaside/" }
+            { label: "食記介紹 ↗", url: "https://twobunnytravel.tw/egg-drop-busan/" }
           ]
         },
         {
           id: "d4-checkout",
-          time: "10:15",
+          time: "10:00",
           phase: "morning",
           period: "CHECK-OUT",
           cat: "hotel",
           catLabel: "HOTEL · 退房寄行李",
           title: "JB Plus Hotel 退房",
           subtitle: "整理行李辦理退房 · 櫃檯暫存大型行李",
-          transit: { mode: "walk", tag: "🚶 步行", route: "由尾浦沿海雲台沙灘步道／龜南路步行約 15 分鐘回飯店" },
-          desc: "返回 JB Plus Hotel 整理戰利品、確認護照與退稅單據收妥，辦理退房並將行李箱暫存飯店櫃檯，輕裝前往後站海理團街。",
+          transit: { mode: "walk", tag: "🚶 步行", route: "用完早餐步行約 3 分鐘返回飯店整理行李" },
+          desc: "返回 JB Plus Hotel 整理戰利品、確認護照與退稅單據收妥，辦理退房並將行李箱暫存飯店櫃檯，輕裝展開海雲台選物巡禮。",
           naverQuery: "해운대 JB플러스호텔",
           googleQuery: "JB Plus Hotel Haeundae Busan"
         },
         {
+          id: "d4-sanrio",
+          time: "10:30",
+          phase: "morning",
+          period: "MORNING",
+          cat: "shop",
+          catLabel: "SELECT · 主題選物",
+          title: "海雲台三麗鷗粉絲俱樂部",
+          subtitle: "산리오러버스클럽 해운대 · 龜南路粉紅獨棟地標",
+          transit: { mode: "walk", tag: "🚶 步行", route: "由 JB Plus Hotel 步行至龜南路約 2 分鐘即達" },
+          desc: "整棟粉紅色外觀的夢幻三麗鷗主題空間！1 樓為官方限定周邊選物與點餐區，2–3 樓佈滿人魚漢頓、Hello Kitty、大耳狗、庫洛米與美樂蒂等超人氣角色打卡場景。",
+          naverQuery: "산리오러버스클럽 해운대",
+          googleQuery: "Sanrio Lovers Club Haeundae",
+          links: [
+            { label: "IG 實景貼文 ↗", url: "https://www.instagram.com/p/Dc4qlfbH6W3/" }
+          ]
+        },
+        {
           id: "d4-luft",
-          time: "11:00",
+          time: "11:30",
           phase: "midday",
           period: "MIDDAY",
           cat: "shop",
-          catLabel: "SELECT · 海理團街",
+          catLabel: "SELECT · 海理團路",
           title: "LUFT MANSION",
-          subtitle: "루프트맨션 해운대점 · 釜山原創極簡質感選物品牌",
-          transit: { mode: "walk", tag: "🚶 步行", route: "由飯店穿越海雲台站後方舊鐵道步行約 6–8 分鐘入海理團街" },
-          desc: "穿越舊海雲台車站鐵道步入文青氣息濃厚的「海理團街 (해리단길)」，造訪二樓木質純白空間的釜山原創選物店，挑選極簡設計帆布袋、老帽、牛奶玻璃杯與居家香氛。",
+          subtitle: "루프트맨션 해운대점 · 海理團路釜山原創極簡選物品牌",
+          transit: { mode: "walk", tag: "🚶 步行", route: "由龜南路穿越海雲台站後方舊鐵道步入海理團路（約 7 分鐘）" },
+          desc: "穿越舊海雲台車站鐵道步入文青氣息濃厚的「海理團路 (해리단길)」，造訪二樓木質純白空間的釜山原創選物店，挑選極簡設計帆布袋、老帽、牛奶玻璃杯與居家香氛。",
           naverQuery: "루프트맨션 해운대",
           googleQuery: "LUFT MANSION Haeundae",
           links: [
-            { label: "IG 實景貼文 ↗", url: "https://www.instagram.com/p/DK6uvRvPf1F/" }
+            { label: "海理團路攻略 ↗", url: "https://lizzzstyle.tw/haeridangil/" },
+            { label: "IG 實景貼文 ↗", url: "https://www.instagram.com/p/DK6uvRvPf1F/", primary: true }
           ]
         },
         {
           id: "d4-badasand",
-          time: "11:45",
+          time: "12:15",
           phase: "midday",
           period: "MIDDAY",
           cat: "shop",
-          catLabel: "SOUVENIR · 代表伴手禮",
+          catLabel: "SOUVENIR · 海理團路伴手禮",
           badge: "人氣奶油夾心",
           badgeTone: "coral",
           title: "BUSAN BADA SAND",
           subtitle: "부산바다샌드 · 釜山海鷗焦糖蜂蜜奶油夾心餅乾",
-          transit: { mode: "walk", tag: "🚶 步行", route: "於海理團街內步行約 1 分鐘即達" },
+          transit: { mode: "walk", tag: "🚶 步行", route: "於海理團路內步行約 1 分鐘即達" },
           desc: "從 LUFT MANSION 步行 1 分鐘即達！純白韓屋庭院店面販售釜山最具代表性的精緻伴手禮，香酥餅乾夾入釜山機張蜂場蜂蜜熬製的流心焦糖與香濃法國奶油。",
           tip: "常溫可保存約 10 天、冷藏風味更佳，可直接手提或裝箱作為跨年伴手禮；滿 ₩15,000 支援退稅。",
           naverQuery: "부산바다샌드",
@@ -1096,13 +1097,16 @@ window.BUSAN_DATA = {
           period: "AFTERNOON",
           cat: "food",
           catLabel: "DINING · 海雲台名物",
-          title: "舒暢鱈魚湯",
-          subtitle: "속씨원한대구탕 · 海雲台尾浦清甜暖胃鮮鱈魚湯",
-          transit: { mode: "walk", tag: "🚶 步行", route: "由海理團街散步前往尾浦約 18 分鐘（餐後回飯店領取行李）" },
-          desc: "釜山老饕一致推崇的海雲台鱈魚湯代表名店！碗中盛滿大塊厚實、潔白細嫩的鱈魚肉，清澈蘿蔔豆芽湯頭鮮甜回甘，還可加點滑嫩魚卵蒸蛋，為釜山美食之旅畫下清爽滿足的句點。",
-          tip: "午餐後可悠閒看最後一眼海雲台冬日大海，建議約 15:15–15:30 回 JB Plus Hotel 領取行李，由海雲台站（5 號出口電梯下樓）搭地鐵 2 號線至「沙上站」轉金海輕軌前往機場（全程約 65–70 分鐘，完全不受跨年傍晚塞車影響！）。",
-          naverQuery: "속씨원한대구탕 본점",
-          googleQuery: "Soksiwonhan Daegutang Haeundae",
+          title: "舒暢鱈魚湯 海雲台店",
+          subtitle: "속씨원한대구탕 해운대점 · 清甜暖胃鮮鱈魚湯（近海雲台站 7 號出口）",
+          transit: { mode: "walk", tag: "🚶 步行", route: "由海理團路穿過海雲台站往南步行約 8 分鐘（해운대로570번길 11 2F）" },
+          desc: "釜山老饕一致推崇的鱈魚湯代表名店海雲台分店！位於海雲台站與龜南路西側巷內二樓，碗中盛滿大塊厚實、潔白細嫩的鱈魚肉，清澈蘿蔔豆芽湯頭鮮甜回甘，還可加點滑嫩魚卵蛋捲，為釜山美食之旅畫下清爽滿足的句點。",
+          tip: "海雲台店距離 JB Plus Hotel 步行僅約 4–5 分鐘！用完午餐散步回飯店領取寄存行李，即可由海雲台站（5 號出口電梯下樓）搭地鐵 2 號線至「沙上站」轉金海輕軌直達機場（全程約 65–70 分鐘，不受跨年傍晚車潮影響）。",
+          codes: [
+            { label: "海雲台店地址", value: "부산광역시 해운대구 해운대로570번길 11 2층" }
+          ],
+          naverQuery: "속씨원한대구탕 해운대점",
+          googleQuery: "부산광역시 해운대구 해운대로570번길 11 속씨원한대구탕",
           phraseTab: "dining",
           links: [
             { label: "食記介紹 ↗", url: "https://bobbytravel.tw/soksiwonhan/" }

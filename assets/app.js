@@ -699,7 +699,7 @@
              </div>`
           : "";
 
-      const routeIcon = item.cat === "flight" ? "✈" : item.id === "d4-capsule" ? "🚃" : "✦";
+      const routeIcon = item.cat === "flight" ? "✈" : item.id.includes("capsule") ? "🚃" : "✦";
 
       return `
         <article class="feed-card ticket-card" id="${esc(item.id)}" data-cat="${esc(item.cat)}">

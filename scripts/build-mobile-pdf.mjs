@@ -80,7 +80,7 @@ function renderPdfScheduleItem(it) {
 
   if (style === "ticket" || style === "poster-ticket") {
     const tm = it.ticketMeta || {};
-    const icon = it.cat === "flight" ? "✈" : it.id === "d4-capsule" ? "🚃" : "✦";
+    const icon = it.cat === "flight" ? "✈" : it.id.includes("capsule") ? "🚃" : "✦";
     const artHtml =
       style === "poster-ticket" && it.art
         ? `<div class="poster-art"><img src="${imgDataUri(it.art.src)}" alt="${esc(it.art.caption)}" /></div>`
@@ -856,7 +856,7 @@ function renderPdfDayRouteMap(d) {
       </div>
       <div style="font-size:9.7px;color:#3A5066;line-height:1.5">
         <div><strong>🚇 機場往返主力：</strong>金海輕軌「機場站」⇄「沙上站」轉地鐵 2 號線直達「海雲台站」（約 65–70 分鐘；海雲台站 5 號出口側有電梯）。</div>
-        <div style="margin-top:3px"><strong>🚇 市區地鐵＋🚕 5 段計程車：</strong>海雲台往返田浦、廣安里、南浦均搭地鐵 1、2 號線；西釜山（土城→甘川洞→松島→影島 Burger Yo→南浦）與 D4 早晨往青沙浦搭配 Uber / Kakao T。</div>
+        <div style="margin-top:3px"><strong>🚇 市區地鐵＋🚕 5 段計程車：</strong>海雲台往返田浦、廣安里、南浦均搭地鐵 1、2 號線；D2 早晨往青沙浦膠囊站，以及 D3 西釜山（土城→甘川洞→松島→影島 Burger Yo→南浦）搭配 Uber / Kakao T。</div>
       </div>
     </div>
   </section>

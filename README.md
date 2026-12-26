@@ -7,10 +7,10 @@
 
 ## 行程概覽
 
-- **Day 01（12/28）海雲台**：星宇航空 `JX900` → 水邊最高豬肉湯飯 → 海雲台三麗鷗粉絲俱樂部 → 海雲台海水浴場 → 釜山 X the SKY → 海雲台傳統市場（名品糖餅）→ 海雲台燈光節 → 60鷄炸雞
-- **Day 02（12/29）田浦・廣安里**：EGG DROP → 田浦咖啡街（Object 西面店、AVIVERE Company）→ Your Type Jeonpo → Cosy Mosy → 廣安里海水浴場 → Nasari 食堂
+- **Day 01（12/28）海雲台**：星宇航空 `JX900` → 水邊最高豬肉湯飯 → 海雲台海水浴場 → 釜山 X the SKY → 海雲台傳統市場（名品糖餅）→ 海雲台燈光節 → 60鷄炸雞
+- **Day 02（12/29）青沙浦・田浦・廣安里**：天空膠囊列車（青沙浦 → 尾浦）→ 自然島鹽麵包 → 田浦咖啡街（Object 西面店、AVIVERE Company）→ Your Type Jeonpo → Cosy Mosy → 廣安里海水浴場 → Nasari 食堂
 - **Day 03（12/30）甘川・松島・影島・南浦**：EGG DROP → 甘川洞文化村 → 松島海上纜車 → Burger Yo → 白淺灘文化村 → Cafe Age → 南浦雪濃湯 → 樂天超市光復店
-- **Day 04（12/31）青沙浦・海理團街・賦歸**：天空膠囊列車（青沙浦 → 尾浦）→ 自然島鹽麵包 → LUFT MANSION → BUSAN BADA SAND → 舒暢鱈魚湯 → 星宇航空 `JX903`
+- **Day 04（12/31）海雲台・海理團路・賦歸**：EGG DROP → 海雲台三麗鷗粉絲俱樂部 → 海理團路（LUFT MANSION、BUSAN BADA SAND）→ 舒暢鱈魚湯海雲台店 → 星宇航空 `JX903`
 
 ## 功能特色
 
